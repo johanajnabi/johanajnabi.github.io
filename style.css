@@ -3030,16 +3030,9 @@ html.js .reveal.is-visible {
   }
 
   /* ---------- Floating UI ---------- */
-  /* Phones: a small round arrow so it covers less of the text. */
   .back-to-top {
     right: 0.85rem;
     bottom: 0.95rem;
-    width: 2.75rem;
-    padding: 0;
-  }
-
-  .back-to-top__label {
-    display: none;
   }
 }
 
