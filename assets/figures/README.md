@@ -25,7 +25,7 @@ author and journal credit, copyright year, and a linked licence. Use the `figure
 class for that visible credit and add an `ImageObject` with matching source and licence metadata
 to the project page's JSON-LD.
 
-`badarinath-et-al-2022-fig-1.jpg` is an unmodified local copy of Figure 1 from:
+`badarinath-et-al-2022-fig-1.webp` is a local copy of Figure 1 (saved as WebP; content unchanged) from:
 
 Badarinath, K., Dam, B., Kataria, S., et al. "Snail maintains the
 stem/progenitor state of skin epithelial cells and carcinomas through the
@@ -43,7 +43,8 @@ https://creativecommons.org/licenses/by-nc-nd/4.0/
 The site reproduces the figure without modification for non-commercial academic
 portfolio use. The project page carries the same attribution and licence link.
 
-`cti270080-toc-0001-m.jpg` is an unmodified local copy of the graphical abstract from:
+`cti270080-toc-0001-m.webp` is a local copy of the graphical abstract (resized and saved as WebP;
+content unchanged) from:
 
 Dutta, A., Gupta, D., Ajnabi, J., et al. "Spatial transcriptomic analysis of the
 immune landscape following NB-UVB treatment of vitiligo skin." *Clinical &amp;
@@ -60,7 +61,7 @@ https://creativecommons.org/licenses/by-nc-nd/4.0/
 The site reproduces the figure without modification for non-commercial academic
 portfolio use. The vitiligo project page carries the same attribution and licence link.
 
-`ajnabi-et-al-2026-model.jpg` is original work, not a third-party reproduction. It is the
+`ajnabi-et-al-2026-model.webp` is original work, not a third-party reproduction. It is the
 working-model schematic from my own first-author preprint:
 
 Ajnabi, J., Dam, B., Gupta, E., Saha, T., et al. "Actin-dependent mechanotransduction
@@ -72,3 +73,21 @@ As an author of the preprint, no third-party licence applies; the DNMT3A project
 credits it as "from my first-author preprint" and links to the DOI rather than citing a
 Creative Commons licence (unlike the three reproductions above, which are each other
 researchers' published figures).
+
+## Files and formats
+
+Where each file is used:
+
+| Figure | Project and Publications pages | Academic Flagship card |
+|---|---|---|
+| DNMT3A working model | `ajnabi-et-al-2026-model.webp` | `ajnabi-et-al-2026-model-row.webp` |
+| Vitiligo graphical abstract | `cti270080-toc-0001-m.webp` | `cti270080-toc-0001-m-row.webp` |
+| Dam et al. 2026, Fig. 7 | `dam-et-al-2026-fig-7.webp` | `dam-et-al-2026-fig-7-row.webp` |
+| Badarinath et al. 2022, Fig. 1 | `badarinath-et-al-2022-fig-1.webp` | not used |
+
+The `-row.webp` files are the same figures fitted onto a 720 x 540 white canvas so the three
+Flagship cards line up. The figures are not cropped, stretched or altered (only the empty
+white margin around my own model figure was trimmed). Resizing,
+re-encoding and letterboxing are technical changes of format, which CC BY-NC-ND 4.0 permits
+(Section 2(a)(4)); they are not adaptations. Keep any future copies the same way: full
+figure, original aspect ratio, no edits to its content.
