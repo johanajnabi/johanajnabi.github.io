@@ -33,4 +33,5 @@ jobs:
             --exclude "instagram.com"
             --exclude "be.iisc.ac.in/conference-mechanobiology-in-translational-research-bioforces-to-bedside/"
             './**/*.html'
+            './sitemap.xml'
           jobSummary: true
