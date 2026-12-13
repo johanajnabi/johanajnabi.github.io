@@ -1,0 +1,52 @@
+{%- comment -%}
+The full publication record on the Publications page: one group per year
+(newest first), each paper in the order it appears in the list.
+{%- endcomment -%}
+<div class="pub-groups stack">
+{%- assign groups = site.data.publications | group_by: "year" | sort: "name" | reverse -%}
+{%- for group in groups %}
+      <div class="pub-year-group">
+        <h3>{{ group.name }}</h3>
+{%- for pub in group.items %}
+{%- include publications/url.html %}
+        <div class="pub">
+          {% for a in pub.authors %}{% if a == "Ajnabi, J." %}<strong>{{ a }}</strong>{% else %}{{ a }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}
+{%- if pub.first_author %}
+          <span class="first-author">&#9733; First author</span>
+{%- endif %}
+          <br>
+          <em>
+            <a href="{{ pub_link }}" target="_blank" rel="noopener noreferrer">
+              {{ pub.title }}
+            </a>
+          </em>
+          <div class="pub-venue-row">
+            <span>{% if pub.venue %}{{ pub.venue }}{% else %}{{ pub.journal | escape }}{% if pub.type == "preprint" %} (preprint){% endif %}, {{ pub.year }}{% endif %}</span>
+{%- if pub.logo %}
+            <span class="publication-source">
+              <img class="publication-source__logo" src="/assets/publication-logos/{{ pub.logo.file }}" alt="{{ pub.logo.alt | escape }}" width="{{ pub.logo.width }}" height="{{ pub.logo.height }}" loading="lazy" decoding="async">
+              <span class="publication-source__name">{{ pub.logo.label | escape }}</span>
+            </span>
+{%- endif %}
+          </div>
+          <div class="pub-expanded">
+            <p class="pub-details-heading">Abstract</p>
+{%- for para in pub.abstract %}
+            <p>{{ para }}</p>
+{%- endfor %}
+            <p class="pub-details-heading">My contribution</p>
+            <p>{{ pub.contribution }}</p>
+{%- if pub.techniques %}
+            <p class="pub-details-heading">Techniques</p>
+            <div class="chip-list">
+{%- for tech in pub.techniques %}
+              <span>{{ tech | escape }}</span>
+{%- endfor %}
+            </div>
+{%- endif %}
+          </div>
+        </div>
+{%- endfor %}
+      </div>
+{%- endfor %}
+    </div>

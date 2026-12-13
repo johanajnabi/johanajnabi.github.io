@@ -1,0 +1,75 @@
+{%- comment -%}
+Everything in <head> except the page's structured data, built from the
+page's front matter (the block between --- lines at the top of each page):
+  title, description          page title and search-result text
+  social_title, social_description, social_image, social_image_alt
+                              link-preview card (Facebook, LinkedIn, X ...);
+                              title/description default to the ones above
+  twitter_description         only if X should show different text
+  og_type                     "article" for project pages (default website)
+  robots                      only to override (404 uses noindex)
+  social: false               no link-preview tags at all (404)
+  keywords, author, twitter_site, preload_image, alternate_en  optional
+Canonical address and og:url come from the page's own address.
+Use: {% include head.html %}
+{%- endcomment -%}
+<meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light dark">
+  <script>
+  (function () {
+    try {
+      var stored = localStorage.getItem("theme");
+      if (stored === "dark" || stored === "light") {
+        document.documentElement.setAttribute("data-theme", stored);
+      }
+    } catch (e) {}
+  })();
+</script>
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="{{ page.robots | default: "index, follow, max-image-preview:large" }}">
+{%- if page.author %}
+  <meta name="author" content="{{ page.author | escape }}">
+{%- endif %}
+
+  <title>{{ page.title | escape }}</title>
+  <meta name="description" content="{{ page.description | escape }}">
+{%- if page.keywords %}
+  <meta name="keywords" content="{{ page.keywords | escape }}">
+{%- endif %}
+  <link rel="canonical" href="{{ site.site_root }}{{ page.url }}">
+{%- if page.alternate_en %}
+  <link rel="alternate" hreflang="en" href="{{ site.site_root }}{{ page.url }}">
+{%- endif %}
+{%- unless page.social == false %}
+{%- assign social_title = page.social_title | default: page.title %}
+{%- assign social_description = page.social_description | default: page.description %}
+
+  <meta property="og:type" content="{{ page.og_type | default: "website" }}">
+  <meta property="og:site_name" content="Johan Ajnabi">
+  <meta property="og:title" content="{{ social_title | escape }}">
+  <meta property="og:description" content="{{ social_description | escape }}">
+  <meta property="og:url" content="{{ site.site_root }}{{ page.url }}">
+  <meta property="og:image" content="{{ site.site_root }}{{ page.social_image }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ page.social_image_alt | escape }}">
+
+  <meta name="twitter:card" content="summary_large_image">
+{%- if page.twitter_site %}
+  <meta name="twitter:site" content="{{ page.twitter_site }}">
+{%- endif %}
+  <meta name="twitter:creator" content="@jo_ajnabi">
+  <meta name="twitter:title" content="{{ social_title | escape }}">
+  <meta name="twitter:description" content="{{ page.twitter_description | default: social_description | escape }}">
+  <meta name="twitter:image" content="{{ site.site_root }}{{ page.social_image }}">
+  <meta name="twitter:image:alt" content="{{ page.social_image_alt | escape }}">
+{%- endunless %}
+
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+{%- if page.preload_image %}
+  <link rel="preload" as="image" href="{{ page.preload_image }}">
+{%- endif %}
+  <link rel="stylesheet" href="/style.css?v={{ site.time | date: "%Y%m%d%H%M" }}">

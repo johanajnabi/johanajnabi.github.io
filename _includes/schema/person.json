@@ -1,0 +1,240 @@
+{%- comment -%}
+Structured data: Johan (Person), the portrait, the contact point and the
+institutions he is linked to. Edit here once; Home, Academic, Publications
+and Contact all use it.
+Use inside a page's "@graph": {% include schema/person.json %}
+{%- endcomment -%}
+{
+      "@type": "Person",
+      "@id": "https://johanajnabi.com/#johan",
+      "name": "Johan Ajnabi",
+      "givenName": "Johan",
+      "familyName": "Ajnabi",
+      "alternateName": [
+        "J. Ajnabi",
+        "Ajnabi J"
+      ],
+      "url": "https://johanajnabi.com/",
+      "email": "mailto:contact@johanajnabi.com",
+      "image": {
+        "@id": "https://johanajnabi.com/#portrait"
+      },
+      "description": "PhD candidate in the Jamora laboratory at BRIC-inStem studying how injured skin turns mechanical force into gene regulation, with a focus on DNMT3A-driven epigenetic programs during epidermal wound repair.",
+      "jobTitle": "PhD Candidate",
+      "hasOccupation": {
+        "@type": "Occupation",
+        "name": "Biomedical Researcher"
+      },
+      "affiliation": [
+        {
+          "@id": "https://johanajnabi.com/#instem"
+        },
+        {
+          "@id": "https://johanajnabi.com/#shiv-nadar"
+        }
+      ],
+      "alumniOf": [
+        {
+          "@id": "https://johanajnabi.com/#iari"
+        },
+        {
+          "@id": "https://johanajnabi.com/#bckv"
+        }
+      ],
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "M.Sc. in Molecular Biology and Biotechnology",
+          "credentialCategory": "degree",
+          "educationalLevel": "Master's degree",
+          "dateCreated": "2019",
+          "recognizedBy": {
+            "@id": "https://johanajnabi.com/#iari"
+          }
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "B.Sc. (Hons.) in Agriculture",
+          "credentialCategory": "degree",
+          "educationalLevel": "Bachelor's degree",
+          "dateCreated": "2017",
+          "recognizedBy": {
+            "@id": "https://johanajnabi.com/#bckv"
+          }
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "ASRB-NET, Agricultural Biotechnology (Lectureship)",
+          "credentialCategory": "certification",
+          "dateCreated": "2020",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "Agricultural Scientists Recruitment Board (ASRB)"
+          }
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Joint CSIR-UGC NET, Life Sciences (All India Rank 20)",
+          "credentialCategory": "certification",
+          "dateCreated": "2019",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "Council of Scientific and Industrial Research (CSIR) and University Grants Commission (UGC)"
+          }
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "GATE XL, Life Sciences (All India Rank 8)",
+          "credentialCategory": "certification",
+          "dateCreated": "2019",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "Graduate Aptitude Test in Engineering (GATE)"
+          }
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "ICAR AICE-JRF/SRF, Agricultural Biotechnology (All India Rank 3)",
+          "credentialCategory": "certification",
+          "dateCreated": "2019",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "Indian Council of Agricultural Research (ICAR)"
+          }
+        }
+      ],
+      "award": [
+        "Paeonia Foundation Travel Award, MBI Conference: Mechanobiology in Health and Disease, National University of Singapore (2023)",
+        "ICMR Junior Research Fellowship, Life Sciences, Indian Council of Medical Research (2019)",
+        "DBT-BCIL Junior Research Fellowship, Biotechnology, Department of Biotechnology, Government of India (2019)",
+        "CSIR Junior Research Fellowship, Life Sciences, Council of Scientific and Industrial Research, All India Rank 20 (2019)",
+        "ICAR AIEEA-PG Scholarship, Plant Biotechnology, Indian Council of Agricultural Research, All India Rank 1 (2017)"
+      ],
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "ORCID",
+        "value": "0000-0002-9437-9300",
+        "url": "https://orcid.org/0000-0002-9437-9300"
+      },
+      "sameAs": [
+        "https://orcid.org/0000-0002-9437-9300",
+        "https://scholar.google.com/citations?user=4yT9DRcAAAAJ",
+        "https://www.scopus.com/authid/detail.uri?authorId=57465750500",
+        "https://www.ncbi.nlm.nih.gov/myncbi/johan.ajnabi.2/bibliography/public/",
+        "https://www.researchgate.net/profile/Johan-Ajnabi",
+        "https://in.linkedin.com/in/johanajnabi",
+        "https://github.com/johanajnabi",
+        "https://bsky.app/profile/johanajnabi.com",
+        "https://x.com/jo_ajnabi"
+      ],
+      "knowsAbout": [
+        "Mechanobiology",
+        "Mechanotransduction",
+        "Epigenetic regulation",
+        "DNMT3A",
+        "Cutaneous wound healing",
+        "Skin regeneration",
+        "Keratinocyte stem cell biology",
+        "Cytoskeletal dynamics",
+        "Integrin signaling",
+        "Chromatin regulation",
+        "Spatial transcriptomics",
+        "Translational skin biology"
+      ],
+      "subjectOf": {
+        "@type": "CreativeWork",
+        "headline": "Research Spotlight: Featured by Epithelial Mechanics Fan Club",
+        "url": "https://bsky.app/profile/epimechfc.bsky.social/post/3mmlfary5722s",
+        "datePublished": "2026-05-24T06:59:26+00:00",
+        "author": {
+          "@type": "Organization",
+          "name": "Epithelial Mechanics Fan Club",
+          "url": "https://bsky.app/profile/epimechfc.bsky.social"
+        },
+        "about": {
+          "@id": "https://johanajnabi.com/#johan"
+        }
+      },
+      "nationality": {
+        "@type": "Country",
+        "name": "India"
+      },
+      "contactPoint": {
+        "@id": "https://johanajnabi.com/contact/#professional-contact"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://johanajnabi.com/#webpage"
+      }
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://johanajnabi.com/#portrait",
+      "url": "https://johanajnabi.com/assets/profile.webp",
+      "contentUrl": "https://johanajnabi.com/assets/profile.webp",
+      "width": 919,
+      "height": 919,
+      "caption": "Johan Ajnabi"
+    },
+    {
+      "@type": "ContactPoint",
+      "@id": "https://johanajnabi.com/contact/#professional-contact",
+      "contactType": "research and collaboration inquiries",
+      "email": "contact@johanajnabi.com",
+      "url": "https://johanajnabi.com/contact/",
+      "availableLanguage": [
+        "en"
+      ]
+    },
+    {
+      "@type": "ResearchOrganization",
+      "@id": "https://johanajnabi.com/#instem",
+      "name": "BRIC-Institute for Stem Cell Science and Regenerative Medicine (inStem)",
+      "alternateName": "inStem",
+      "url": "https://instem.res.in/",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bengaluru",
+        "addressRegion": "Karnataka",
+        "addressCountry": "IN"
+      }
+    },
+    {
+      "@type": "CollegeOrUniversity",
+      "@id": "https://johanajnabi.com/#shiv-nadar",
+      "name": "Shiv Nadar Institution of Eminence",
+      "url": "https://snu.edu.in/",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Greater Noida",
+        "addressRegion": "Uttar Pradesh",
+        "addressCountry": "IN"
+      }
+    },
+    {
+      "@type": [
+        "CollegeOrUniversity",
+        "ResearchOrganization"
+      ],
+      "@id": "https://johanajnabi.com/#iari",
+      "name": "ICAR-Indian Agricultural Research Institute",
+      "alternateName": "IARI",
+      "url": "https://www.iari.res.in/",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "New Delhi",
+        "addressCountry": "IN"
+      }
+    },
+    {
+      "@type": "CollegeOrUniversity",
+      "@id": "https://johanajnabi.com/#bckv",
+      "name": "Bidhan Chandra Krishi Viswavidyalaya",
+      "alternateName": "BCKV",
+      "url": "https://www.bckv.edu.in/",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Mohanpur",
+        "addressRegion": "West Bengal",
+        "addressCountry": "IN"
+      }
+    }

@@ -9,3 +9,8 @@
 
 # YouTube returns a bot-specific 404 for this public embedded playlist.
 ^https://www\.youtube\.com/embed/videoseries\?list=PLaWJAthnVk-7YN0nSukZZ2ZHeVaY5iyYD$
+
+# Jekyll placeholders such as {{ page.url }} in the source files; the built
+# pages contain the real addresses.
+%7B%7B
+\{\{

@@ -1,0 +1,62 @@
+{%- comment -%}
+Structured data for one publication from _data/publications.yml.
+Use inside a page's "@graph": {% include schema/work.json id="dam-2026-cell-commun-signal" %}
+(or with pub already set, as in schema/works.json).
+{%- endcomment -%}
+{%- if include.id -%}{%- assign pub = site.data.publications | where: "id", include.id | first -%}{%- endif -%}
+{%- include publications/url.html -%}
+{%- assign plain_title = pub.title | strip_html -%}
+    {
+      "@type": {% if pub.type == "thesis" %}"Thesis"{% else %}"ScholarlyArticle"{% endif %},
+      "@id": {{ pub_url | jsonify }},
+      "url": {{ pub_url | jsonify }},
+{%- if pub.link %}
+      "sameAs": {{ pub.link | jsonify }},
+{%- endif %}
+      "name": {{ plain_title | jsonify }},
+      "headline": {{ plain_title | jsonify }},
+      "author": {% if pub.authors.size > 1 %}[{% endif %}
+{%- for a in pub.authors -%}
+{%- if a == "Ajnabi, J." %}
+        {"@type": "Person", "@id": "{{ site.site_root }}/#johan", "name": "Johan Ajnabi", "url": "{{ site.site_root }}/"}
+{%- else -%}{%- assign parts = a | split: ", " %}
+        {"@type": "Person", "name": {{ parts[1] | append: " " | append: parts[0] | jsonify }}}
+{%- endif -%}{%- unless forloop.last -%},{%- endunless -%}
+{%- endfor -%}{% if pub.authors.size > 1 %}
+      ]{% endif %},
+      "datePublished": {{ pub.date | default: pub.year | append: "" | jsonify }},
+      "description": {{ pub.description | jsonify }},
+{%- if pub.doi %}
+      "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": {{ pub.doi | jsonify }}},
+{%- endif %}
+{%- if pub.journal and pub.type != "thesis" %}
+      "isPartOf": {"@type": "Periodical", "name": {{ pub.journal | jsonify }}},
+{%- endif %}
+{%- if pub.publisher_id %}
+      "publisher": {"@id": {{ pub.publisher_id | jsonify }}},
+{%- else %}
+      "publisher": {"@type": "Organization", "name": {{ pub.publisher | jsonify }}},
+{%- endif %}
+{%- if pub.type == "preprint" %}
+      "creativeWorkStatus": "Preprint",
+{%- endif %}
+{%- if pub.techniques %}
+      "keywords": {{ pub.techniques | jsonify }},
+{%- endif %}
+{%- if pub.project %}
+      "about": {"@id": "{{ site.site_root }}/projects/{{ pub.project }}/#project"},
+{%- endif %}
+{%- if pub.image %}
+      "image": "{{ site.site_root }}{{ pub.image }}",
+{%- endif %}
+{%- if pub.license %}
+      "license": {{ pub.license | jsonify }},
+{%- endif %}
+{%- if pub.open_access %}
+      "isAccessibleForFree": true,
+{%- endif %}
+{%- for kv in pub.schema_extra %}
+      {{ kv[0] | jsonify }}: {{ kv[1] | jsonify }},
+{%- endfor %}
+      "inLanguage": "en"
+    }

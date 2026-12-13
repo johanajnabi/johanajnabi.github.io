@@ -1,0 +1,371 @@
+# ======================================================================
+# PUBLICATIONS: the one list everything on the site is built from.
+#
+# Add a new paper by copying an entry, putting it at the TOP of the list
+# (newest first), editing it, and pushing. GitHub then rebuilds:
+#   * the Publications page entry, its year group and the filters,
+#   * the counts ("Seven publications ...", "At a glance"),
+#   * the Academic page's Selected publications cards (if "selected"),
+#     its "Selected" count and the year span ("2019–2027"),
+#   * the structured data for search engines on Publications and on any
+#     project page that cites it, and the pages' "date modified".
+#
+# Fields (only id, type, title, authors, year, description, abstract and
+# contribution are required):
+#   id            short unique name, e.g. smith-2027-nat-commun
+#   type          article | preprint | thesis
+#   first_author  true if you are first author (adds the star badge)
+#   title         paper title (HTML such as <i>…</i> is allowed)
+#   authors       list as "Lastname, I." — your name "Ajnabi, J." is bolded
+#   year          publication year; date: "YYYY-MM-DD" if known
+#   journal       journal name (used in the venue line and structured data)
+#   venue         only to override the venue line (default: "Journal, Year")
+#   doi           DOI without https://doi.org/ (or url: for items with no DOI)
+#   link          only if the title should link somewhere other than the DOI
+#   publisher     publisher name for search engines
+#   logo          publisher badge: file in assets/publication-logos/, alt text,
+#                 width/height in pixels, and the label shown beside it
+#   open_access, license, image, project
+#                 open access (true), licence URL, a figure under /assets,
+#                 and the project page folder name it belongs to
+#   topic, short_venue   used in the "At a glance" lines for first-author
+#                 papers and the thesis
+#   description   one sentence for search engines
+#   abstract      list of paragraphs; contribution: your role (shown on the
+#                 Publications page); techniques: list (chips + keywords)
+#   selected      include it to show a card on the Academic page:
+#                 order, eyebrow, title (short), blurb, source_name and,
+#                 optionally, source_label
+#   added         "YYYY-MM-DD" the day you add it: updates the "date
+#                 modified" of Publications and Academic for search engines
+# ======================================================================
+
+- id: "dam-2026-cell-commun-signal"
+  type: "article"
+  title: "Mindin-mediated αM-integrin endocytosis activates STAT3 to maintain keratinocyte stemness"
+  authors:
+    - "Dam, B."
+    - "Ajnabi, J."
+    - "Saha, T."
+    - "Shrivastava, A."
+    - "Badarinath, K."
+    - "Hegde, A."
+    - "Dutta, A."
+    - "Jasoria, S."
+    - "Kataria, S."
+    - "Singh, A."
+    - "Jamora, C."
+  year: 2026
+  date: "2026-06-03"
+  journal: "Cell Communication and Signaling"
+  doi: "10.1186/s12964-026-02970-5"
+  publisher: "BioMed Central (Springer Nature)"
+  logo:
+    file: "biomed-central-logo.svg"
+    alt: "BioMed Central logo"
+    width: 58
+    height: 14
+    label: "BioMed Central"
+  open_access: true
+  license: "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+  image: "/assets/figures/dam-et-al-2026-fig-7.webp"
+  project: "keratinocyte-stemness"
+  description: "This study shows how Mindin promotes integrin endocytosis and endosomal activation of STAT3 to sustain keratinocyte stemness."
+  abstract:
+    - "<strong>Background:</strong> Keratinocyte stem cells are essential for maintaining epidermal homeostasis and enabling efficient tissue repair. Regulation of their self-renewal and differentiation is critical, as its disruption can impair regeneration and drive pathological conditions such as chronic wounds and cancer. We previously identified the matricellular protein Mindin as a key regulator of keratinocyte stemness through its interaction with the αMβ2 (CD11b/CD18) integrin and subsequent activation of the transcription factor STAT3. However, the mechanism connecting Mindin and integrin at the cell surface to the intracellular activation of STAT3 remained undefined."
+    - "<strong>Methods:</strong> We employ biochemical and imaging analysis along with molecular dynamics simulations to dissect Mindin–integrin–STAT3 signalling in primary mouse keratinocytes. Stemness of epidermal keratinocytes are assessed using bulk RNA sequencing, quantitative PCR, and cell-based assays."
+    - "<strong>Results:</strong> Our work demonstrates that the F-Spondin domain of Mindin constitutes the minimal integrin-binding module required to initiate downstream signalling. F-Spondin binding to the integrin at the plasma membrane does not elicit the full activation state of the integrin. Instead, it promotes Src-kinase dependent endocytosis of the integrin receptor to the early endosomes. Analysis of integrin conformational dynamics reveals that the acidic environment of early endosomes is essential to achieve a signalling-competent state. This mechanism extends to pathological contexts, as we demonstrate a requirement for endocytosis in activating STAT3 signalling and preserving stem-like properties in a cancer stem cell model."
+    - "<strong>Conclusions:</strong> These findings highlight a previously unrecognized layer of spatial control in integrin signalling, confirming endosomal trafficking as a critical determinant of stem cell behaviour and offering new conceptual and therapeutic opportunities across regenerative biology and cancer."
+  contribution: "I performed the confocal imaging and its analysis, and carried out the western blotting for this study."
+  techniques:
+    - "Confocal imaging"
+    - "Western blotting"
+  selected:
+    order: 3
+    eyebrow: "Stemness signaling"
+    title: "Mindin-mediated integrin endocytosis activates STAT3 to maintain keratinocyte stemness"
+    blurb: "Connects extracellular matrix signaling, integrin trafficking, and transcriptional activation to the maintenance of keratinocyte stemness."
+    source_name: "Cell Communication and Signaling"
+
+- id: "ajnabi-2026-biorxiv"
+  type: "preprint"
+  first_author: true
+  title: "Actin-dependent mechanotransduction controls nucleocytoplasmic partitioning of DNMT3a through ERK1/2 signaling during cutaneous wound healing"
+  authors:
+    - "Ajnabi, J."
+    - "Dam, B."
+    - "Gupta, E."
+    - "Saha, T."
+    - "Dutta, A."
+    - "Kumar, S."
+    - "Gupta, A."
+    - "Palakodeti, D."
+    - "Jamora, C."
+  year: 2026
+  date: "2026-01-15"
+  journal: "bioRxiv"
+  doi: "10.64898/2026.01.15.699481"
+  publisher: "openRxiv"
+  logo:
+    file: "biorxiv-logo.png"
+    alt: "bioRxiv logo"
+    width: 58
+    height: 20
+    label: "bioRxiv"
+  open_access: true
+  license: "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+  image: "/assets/figures/ajnabi-et-al-2026-model.webp"
+  project: "dnmt3a-mechanotransduction"
+  topic: "DNMT3a mechanotransduction"
+  description: "This study demonstrates how wound-induced mechanical cues regulate DNMT3a nucleocytoplasmic localization through actin remodeling and ERK1/2 signaling, revealing a mechanotransduction-driven epigenetic control mechanism during cutaneous wound healing."
+  abstract:
+    - "Cutaneous wound healing is a multifaceted physiological process that requires a cell state transition from homeostasis to tissue repair. An important contributor to this reprogramming is the wound-induced mechanical cues that are perceived by epidermal keratinocytes. Previously we identified that the nuclear translocation of the de novo DNA methyltransferase 3A (DNMT3a) upon wounding as an important regulator of this cell-state transition. However, the molecular mechanisms linking mechanotransduction to epigenetic regulation remain incompletely understood. Here we show that under homeostasis, active ERK1/2 phosphorylates DNMT3a, intramolecularly masking its nuclear localization signal (NLS), resulting in its cytoplasmic sequestration. Upon wounding, actin cytoskeleton remodeling leads to the downregulation of the Extracellular Signal-Related Kinase 1/2 (ERK1/2) pathway. Wound-induced ERK1/2 inactivation unmasks the NLS, enabling DNMT3a nuclear translocation. Collectively, these findings define a mechanotransduction-driven signaling axis linking cytoskeletal dynamics to epigenetic regulation and confirms an active role for differentiated keratinocytes in initiating early wound repair programs."
+  contribution: "As first author, I led this study and performed all of the experimental work except the molecular dynamics simulations."
+  techniques:
+    - "Immunofluorescence"
+    - "Confocal imaging"
+    - "Western blotting"
+    - "Mechanobiology assays"
+  selected:
+    order: 1
+    eyebrow: "First-author preprint"
+    title: "Actin-dependent mechanotransduction controls DNMT3A partitioning during wound healing"
+    blurb: "Defines a mechanotransduction-driven route from wound-induced actin remodeling and ERK1/2 signaling to nucleocytoplasmic control of an epigenetic regulator."
+    source_name: "Preprint"
+
+- id: "dutta-2026-clin-transl-immunol"
+  type: "article"
+  title: "Spatial transcriptomic analysis of the immune landscape following NB-UVB treatment of vitiligo skin"
+  authors:
+    - "Dutta, A."
+    - "Gupta, D."
+    - "Ajnabi, J."
+    - "Dam, B."
+    - "P, S."
+    - "Jamora, C."
+  year: 2026
+  journal: "Clinical & Translational Immunology"
+  doi: "10.1002/cti2.70080"
+  publisher: "Wiley"
+  logo:
+    file: "wiley-logo.svg"
+    alt: "Wiley logo"
+    width: 48
+    height: 10
+    label: "Wiley"
+  open_access: true
+  license: "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+  image: "/assets/figures/cti270080-toc-0001-m.webp"
+  project: "vitiligo-spatial-transcriptomics"
+  description: "This study employs spatial transcriptomic approaches to resolve immune cell states in vitiligo patient skin before and after narrowband UV-B therapy, revealing treatment-induced remodeling of the cutaneous immune landscape."
+  abstract:
+    - "<strong>Objectives:</strong> Vitiligo is an autoimmune disorder characterised by the presence of depigmented lesions on the skin. The autoreactive cytotoxic T cells at the epidermal-dermal junction of the skin facilitate the targeted destruction of epidermal melanocytes, leading to the development of vitiligo lesions. Narrow-band UVB (NBUVB) phototherapy is a widely used non-invasive treatment that promotes transient repigmentation of lesions. However, the specific effects of NBUVB on skin dermal T cells in vitiligo patients remain largely unexplored. Insights into the mechanism of action of NBUVB phototherapy can guide therapies against cytotoxic T cells, enabling effective and sustained remission of vitiligo lesions."
+    - "<strong>Methods:</strong> Indian patients with active vitiligo lesions underwent 3 months of NBUVB phototherapy, thereby leading to successful repigmentation of vitiligo lesions. Spatial transcriptomic and histological analyses were employed to investigate the gene expression profiles of dermal T cells at the epidermal-dermal junction, both before and after treatment."
+    - "<strong>Results:</strong> Comprehensive spatial transcriptome analysis of skin dermal T cells revealed that NBUVB phototherapy leads to the overall suppression of inflammatory genes and immune regulatory pathways that are upregulated in vitiligo patients before treatment. Consequently, tissue-resident innate and adaptive immune cells significantly decrease post-UVB phototherapy. Interestingly, we observe an increase in naïve CD4+ T cells post-UVB phototherapy."
+    - "<strong>Conclusion:</strong> NBUVB phototherapy effectively suppresses the innate and adaptive immune cell populations and immune regulatory pathways while promoting an increase in naïve CD4+ T cells. These findings underscore a previously unrecognised immunomodulatory role of NBUVB phototherapy in vitiligo patients."
+  contribution: "I performed the immunofluorescence and confocal imaging, quantification and analysis, and the immunohistochemistry for this study."
+  techniques:
+    - "Immunofluorescence"
+    - "Confocal imaging"
+    - "Immunohistochemistry"
+    - "Tissue-section analysis"
+  selected:
+    order: 2
+    eyebrow: "Spatial transcriptomics"
+    title: "Spatial transcriptomic analysis of NB-UVB-treated vitiligo skin"
+    blurb: "Uses spatial transcriptomics and validation in patient tissue to resolve treatment-linked immune-state remodeling in the cutaneous landscape."
+    source_name: "Clinical & Translational Immunology"
+    source_label: "Clinical and Translational Immunology"
+
+- id: "dutta-2025-discover-plants"
+  type: "article"
+  title: "Harmonizing plant resilience: unveiling the symphony of membrane lipid dynamics in response to abiotic stresses"
+  authors:
+    - "Dutta, S."
+    - "Islam, Z."
+    - "Das, S."
+    - "Barman, A."
+    - "Chowdhury, M."
+    - "Mondal, B. P."
+    - "Ajnabi, J."
+    - "Manna, D."
+  year: 2025
+  journal: "Discover Plants"
+  doi: "10.1007/s44372-025-00152-0"
+  link: "https://link.springer.com/article/10.1007/s44372-025-00152-0"
+  publisher: "Springer Nature"
+  logo:
+    file: "Discover-logo.svg"
+    alt: "Discover logo"
+    width: 60
+    height: 15
+    label: "Discover"
+  description: "A comprehensive review of membrane lipid remodeling in plants under abiotic stress, highlighting lipid-mediated signaling mechanisms that contribute to stress tolerance."
+  abstract:
+    - "This review synthesizes how plants respond to abiotic stresses such as drought, heat and cold, high salinity, and heavy metal toxicity through changes in membrane lipid composition and organization. It surveys how fatty acid composition and the degree of unsaturation help maintain membrane integrity and fluidity under stress, describes the tools available to study these dynamics, and argues that a better understanding of these tolerance mechanisms can help researchers develop more stress-resilient crop varieties to support a sustainable food supply."
+  contribution: "I contributed to the literature review and writing of this article."
+
+- id: "rana-2023-j-invest-dermatol"
+  type: "article"
+  title: "Mindin (SPON2) is essential for cutaneous fibrogenesis in a mouse model of systemic sclerosis"
+  authors:
+    - "Rana, I."
+    - "Kataria, S."
+    - "Tan, T. L."
+    - "Hajam, E. Y."
+    - "Kashyap, D. K."
+    - "Saha, D."
+    - "Ajnabi, J."
+    - "Paul, S."
+    - "Jayappa, S."
+    - "Ananthan, A. S. H. P."
+    - "Kumar, P."
+    - "Zaarour, R. F."
+    - "Haarshaadri, J."
+    - "Kansagara, G."
+    - "Rizvi, A."
+    - "Zirmire, R. K."
+    - "Badarinath, K."
+    - "Khedkar, S. U."
+    - "Chandra, Y."
+    - "Samuel, R."
+    - "George, R."
+    - "Danda, D."
+    - "Jacob, P. M."
+    - "Dey, R."
+    - "Dhandapany, P. S."
+    - "He, Y.-W."
+    - "Varga, J."
+    - "Varghese, S."
+    - "Jamora, C."
+  year: 2023
+  journal: "Journal of Investigative Dermatology"
+  doi: "10.1016/j.jid.2022.10.011"
+  publisher: "Elsevier"
+  logo:
+    file: "JID-logo.svg"
+    alt: "JID logo"
+    width: 63
+    height: 13
+    label: "JID"
+  description: "This paper establishes Mindin as a critical regulator of dermal fibrogenesis, demonstrating its requirement for extracellular matrix remodeling in systemic sclerosis."
+  abstract:
+    - "Systemic sclerosis is a fibrotic disease that initiates in the skin and progresses to internal organs, leading to a poor prognosis. Unraveling the etiology of a chronic, multifactorial disease such as systemic sclerosis has been aided by various animal models that recapitulate certain aspects of the human pathology. We found that the transcription factor SNAI1 is overexpressed in the epidermis of patients with systemic sclerosis, and a transgenic mouse recapitulating this expression pattern is sufficient to induce many clinical features of the human disease. Using this mouse model as a discovery platform, we have uncovered a critical role for the matricellular protein Mindin (SPON2) in fibrogenesis. Mindin is produced by SNAI1 transgenic skin keratinocytes and aids fibrogenesis by inducing early inflammatory cytokine production and collagen secretion in resident dermal fibroblasts. Given the dispensability of Mindin in normal tissue physiology, targeting this protein holds promise as an effective therapy for fibrosis."
+  contribution: "I performed the western blotting and its analysis, and handled mouse colony management and genotyping for this study."
+  techniques:
+    - "Western blotting"
+    - "Mouse models"
+    - "Mouse genotyping"
+
+- id: "bhatt-2023-front-immunol"
+  type: "article"
+  title: "Niacinamide enhances cathelicidin mediated SARS-CoV-2 membrane disruption"
+  authors:
+    - "Bhatt, T."
+    - "Dam, B."
+    - "Khedkar, S. U."
+    - "Lall, S."
+    - "Pandey, S."
+    - "Kataria, S."
+    - "Ajnabi, J."
+    - "Gulzar, S.-E.-J."
+    - "Dias, P. M."
+    - "Waskar, M."
+    - "Raut, J."
+    - "Sundaramurthy, V."
+    - "Vemula, P. K."
+    - "Ghatlia, N."
+    - "Majumdar, A."
+    - "Jamora, C."
+  year: 2023
+  journal: "Frontiers in Immunology"
+  doi: "10.3389/fimmu.2023.1255478"
+  publisher: "Frontiers Media"
+  logo:
+    file: "Frontiers-logo.svg"
+    alt: "Frontiers logo"
+    width: 40
+    height: 40
+    label: "Frontiers"
+  open_access: true
+  description: "This study shows that niacinamide potentiates cathelicidin-mediated antiviral activity by enhancing membrane disruption of SARS-CoV-2, providing mechanistic insight into host defense enhancement."
+  abstract:
+    - "The continual emergence of SARS-CoV-2 variants threatens to compromise the effectiveness of worldwide vaccination programs, and highlights the need for complementary strategies for a sustainable containment plan. An effective approach is to mobilize the body's own antimicrobial peptides (AMPs), to combat SARS-CoV-2 infection and propagation. We have found that human cathelicidin (LL37), an AMP found at epithelial barriers as well as in various bodily fluids, has the capacity to neutralise multiple strains of SARS-CoV-2. Biophysical and computational studies indicate that LL37's mechanism of action is through the disruption of the viral membrane. This antiviral activity of LL37 is enhanced by the hydrotropic action of niacinamide, which may increase the bioavailability of the AMP. Interestingly, we observed an inverse correlation between LL37 levels and disease severity of COVID-19 positive patients, suggesting enhancement of AMP response as a potential therapeutic avenue to mitigate disease severity. The combination of niacinamide and LL37 is a potent antiviral formulation that targets viral membranes of various variants and can be an effective strategy to overcome vaccine escape."
+  contribution: "I generated pseudovirus, performed lentiviral transfection and transduction, flow cytometry, and cell culture for this study."
+  techniques:
+    - "Flow cytometry"
+    - "Pseudovirus/lentiviral production"
+    - "Cell culture"
+
+- id: "badarinath-2022-cell-rep"
+  type: "article"
+  title: "Snail maintains the stem/progenitor state of skin epithelial cells and carcinomas through the autocrine effect of matricellular protein Mindin"
+  authors:
+    - "Badarinath, K."
+    - "Dam, B."
+    - "Kataria, S."
+    - "Zirmire, R. K."
+    - "Dey, R."
+    - "Kansagara, G."
+    - "Ajnabi, J."
+    - "Hegde, A."
+    - "Singh, R."
+    - "Masudi, T."
+    - "Sambath, J."
+    - "Sachithanandan, S. P."
+    - "Kumar, P."
+    - "Gulyani, A."
+    - "He, Y.-W."
+    - "Krishna, S."
+    - "Jamora, C."
+  year: 2022
+  journal: "Cell Reports"
+  doi: "10.1016/j.celrep.2022.111390"
+  publisher: "Cell Press (Elsevier)"
+  logo:
+    file: "cell-press-logo.png"
+    alt: "Cell Press logo"
+    width: 68
+    height: 13
+    label: "Cell Press"
+  open_access: true
+  license: "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+  image: "/assets/figures/badarinath-et-al-2022-fig-1.webp"
+  project: "keratinocyte-stemness"
+  description: "This study identifies an autocrine Snail-Mindin signaling loop that sustains epithelial stemness in both normal skin and carcinoma contexts."
+  abstract:
+    - "Preservation of a small population of cancer stem cells (CSCs) within a heterogeneous carcinoma serves as a paradigm to understand how select cells in a tissue maintain their undifferentiated status. In both embryogenesis and cancer, Snail has been correlated with stemness, but the molecular underpinning of this phenomenon remains largely ill-defined. In models of cutaneous squamous cell carcinoma (cSCC), we discovered a non-epithelial-mesenchymal transition function for the transcription factor Snail in maintaining the stemness of epidermal keratinocytes. Snail-expressing cells secrete the matricellular protein Mindin, which functions in an autocrine fashion to activate a Src-STAT3 pathway to reinforce their stem/progenitor phenotype. This pathway is activated by the engagement of Mindin with the leukocyte-specific integrin, CD11b (ITGAM), which is also unexpectedly expressed by epidermal keratinocytes. Interestingly, disruption of this signaling module in human cSCC attenuates tumorigenesis, suggesting that targeting Mindin would be a promising therapeutic approach to hinder cancer recurrence."
+  contribution: "I performed the western blotting, qPCR, and their analysis for this study."
+  techniques:
+    - "Western blotting"
+    - "qPCR validation"
+  selected:
+    order: 4
+    eyebrow: "Epithelial plasticity"
+    title: "Snail maintains epithelial stem/progenitor states through Mindin signaling"
+    blurb: "Identifies an autocrine Snail-Mindin signaling loop that sustains epithelial stemness in normal skin and carcinoma-associated contexts."
+    source_name: "Cell Reports"
+    project_link: false
+
+- id: "ajnabi-2019-msc-thesis"
+  type: "thesis"
+  title: "Identification of cis-regulatory regions regulating the expression of PM19 gene in wheat"
+  authors:
+    - "Ajnabi, J."
+  year: 2019
+  venue: "MSc Thesis, ICAR – Indian Agricultural Research Institute, 2019"
+  url: "https://krishikosh.egranth.ac.in/handle/1/5810146216"
+  publisher_id: "https://johanajnabi.com/#iari"
+  topic: "PM19 promoter regulation in wheat"
+  short_venue: "ICAR&ndash;IARI"
+  description: "MSc thesis identifying cis-regulatory regions that control expression of the stress-responsive PM19 gene in wheat."
+  abstract:
+    - "PM19 is an ABA-induced plasma membrane protein involved in seed dormancy, embryo development, and influx of ABA in plants. Preliminary studies on the PM19 gene from wheat in our lab showed that it is an early drought-responsive gene with significantly higher expression in roots under drought stress. A ~2.5 kb promoter of the PM19 gene was cloned from wheat genotype Raj3765. In this study, to identify the cis-regulatory regions regulating PM19 expression, four promoter deletion fragments (PM19p1 [-1481], PM19p2 [-672], PM19p3 [-301], and PM19p4 [PM19p3 with a 66 bp 5' UTR]) were fused to a GUS reporter gene. The response of these promoter fragments to hormones (ABA, IAA) and osmotic stress (15% PEG) was analysed at two time points (2 h and 16 h) via transient expression in N. benthamiana leaves. PM19p1 and PM19p2 showed GUS activity after 2 h of treatment, which increased significantly by 16 h; PM19p3 and PM19p4 showed very low activity at 2 h with only moderate staining by 16 h, and significantly lower activity overall than PM19p1 and PM19p2. This suggested that the region between -302 and -1481 bp is responsible for the gene's higher and earlier expression, with the -301 bp region upstream of the 5' UTR likely representing the minimal promoter. Further functional characterization would clarify the role of these cis-regulatory regions in the spatio-temporal and abiotic-stress-mediated regulation of PM19 in wheat."
+  contribution: "Sole author of this thesis; I carried out all of the plant molecular biology work, including cloning and plant transformation."
+  techniques:
+    - "Molecular cloning"
+    - "Plant transformation"
+    - "GUS reporter assays"
+  schema_extra:
+    inSupportOf: "M.Sc. in Molecular Biology and Biotechnology"
+    sourceOrganization: {"@id": "https://johanajnabi.com/#iari"}

@@ -1,0 +1,8 @@
+{%- comment -%}
+Page footer. The year and the "Last updated" date are filled in
+automatically each time GitHub builds the site (that is, on every push).
+Use: {% include site-footer.html %}   or, on Home: {% include site-footer.html compact=true %}
+{%- endcomment -%}
+<footer class="site-footer{% if include.compact %} site-footer--compact{% endif %}">
+    &copy; {{ site.time | date: "%Y" }} Johan Ajnabi &middot; <a href="/contact/">Contact</a> &middot; Last updated {{ site.time | date: "%B %-d, %Y" }}
+  </footer>

@@ -1,0 +1,19 @@
+{%- comment -%}
+Structured data: the site itself (one node, used on every page).
+Use inside a page's "@graph": {% include schema/website.json %}
+{%- endcomment -%}
+{
+      "@type": "WebSite",
+      "@id": "https://johanajnabi.com/#website",
+      "url": "https://johanajnabi.com/",
+      "name": "Johan Ajnabi",
+      "alternateName": "johanajnabi.com",
+      "description": "Research website of Johan Ajnabi: skin mechanobiology, epigenetic regulation, and wound repair.",
+      "publisher": {
+        "@id": "https://johanajnabi.com/#johan"
+      },
+      "about": {
+        "@id": "https://johanajnabi.com/#johan"
+      },
+      "inLanguage": "en"
+    }

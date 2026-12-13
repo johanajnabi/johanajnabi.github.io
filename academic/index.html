@@ -1,323 +1,34 @@
+---
+# Page details. Used by _includes/head.html (title, link previews), the
+# menu (nav), the breadcrumbs (crumb) and the sitemap. When you change this
+# page's content, update date_modified (search engines see it).
+layout: null
+title: "Johan Ajnabi | Mechanotransduction & Epigenetic Regulation"
+description: "Johan Ajnabi is a PhD researcher at inStem studying mechanotransduction, cytoskeletal dynamics, epigenetic regulation, tissue repair, and regeneration."
+social_image: "/assets/social/academic-og.jpg"
+social_image_alt: "Social preview card for Johan Ajnabi's academic profile"
+keywords: "mechanotransduction, epigenetics, tissue repair, regeneration, wound healing, keratinocyte stem cells"
+alternate_en: true
+nav: academic
+crumb: "Academic"
+date_modified: "2026-11-29T12:00:00+05:30"
+sitemap:
+  changefreq: monthly
+  priority: 0.9
+publication_dates: true
+sitemap_order: 2
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  {% include head.html %}
 
-  <!-- =====================
-       CORE META
-  ====================== -->
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#ffffff">
-    <meta name="color-scheme" content="light dark">
-    <script>
-  (function () {
-    try {
-      var stored = localStorage.getItem("theme");
-      if (stored === "dark" || stored === "light") {
-        document.documentElement.setAttribute("data-theme", stored);
-      }
-    } catch (e) {}
-  })();
-</script>
-    <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta name="robots" content="index, follow, max-image-preview:large">
-<!-- =====================
-       SEO
-  ====================== -->
-    <title>Johan Ajnabi | Mechanotransduction &amp; Epigenetic Regulation</title>
-
-    <meta name="description" content="Johan Ajnabi is a PhD researcher at inStem studying mechanotransduction, cytoskeletal dynamics, epigenetic regulation, tissue repair, and regeneration.">
-  <meta name="keywords" content="mechanotransduction, epigenetics, tissue repair, regeneration, wound healing, keratinocyte stem cells">
-    <link rel="canonical" href="https://johanajnabi.com/academic/">
-  <link rel="alternate" hreflang="en" href="https://johanajnabi.com/academic/">
-
-
-  <!-- =====================
-       OPEN GRAPH
-  ====================== -->
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Johan Ajnabi">
-    <meta property="og:title" content="Johan Ajnabi | Mechanotransduction &amp; Epigenetic Regulation">
-    <meta property="og:description" content="Johan Ajnabi is a PhD researcher at inStem studying mechanotransduction, cytoskeletal dynamics, epigenetic regulation, tissue repair, and regeneration.">
-    <meta property="og:url" content="https://johanajnabi.com/academic/">
-  <meta property="og:image" content="https://johanajnabi.com/assets/social/academic-og.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Social preview card for Johan Ajnabi's academic profile">
-
-  <!-- =====================
-       TWITTER
-  ====================== -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Johan Ajnabi | Mechanotransduction &amp; Epigenetic Regulation">
-    <meta name="twitter:description" content="Johan Ajnabi is a PhD researcher at inStem studying mechanotransduction, cytoskeletal dynamics, epigenetic regulation, tissue repair, and regeneration.">
-  <meta name="twitter:image" content="https://johanajnabi.com/assets/social/academic-og.jpg">
-  <meta name="twitter:image:alt" content="Social preview card for Johan Ajnabi's academic profile">
-    <meta name="twitter:creator" content="@jo_ajnabi">
-
-  <!-- =====================
-       ICON + STYLES
-  ====================== -->
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-    <link rel="stylesheet" href="/style.css?v=20261129b">
-
- <!-- =====================
-     STRUCTURED DATA
-====================== -->
-    <script type="application/ld+json">
+  <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "Person",
-      "@id": "https://johanajnabi.com/#johan",
-      "name": "Johan Ajnabi",
-      "givenName": "Johan",
-      "familyName": "Ajnabi",
-      "alternateName": [
-        "J. Ajnabi",
-        "Ajnabi J"
-      ],
-      "url": "https://johanajnabi.com/",
-      "email": "mailto:contact@johanajnabi.com",
-      "image": {
-        "@id": "https://johanajnabi.com/#portrait"
-      },
-      "description": "PhD candidate in the Jamora laboratory at BRIC-inStem studying how injured skin turns mechanical force into gene regulation, with a focus on DNMT3A-driven epigenetic programs during epidermal wound repair.",
-      "jobTitle": "PhD Candidate",
-      "hasOccupation": {
-        "@type": "Occupation",
-        "name": "Biomedical Researcher"
-      },
-      "affiliation": [
-        {
-          "@id": "https://johanajnabi.com/#instem"
-        },
-        {
-          "@id": "https://johanajnabi.com/#shiv-nadar"
-        }
-      ],
-      "alumniOf": [
-        {
-          "@id": "https://johanajnabi.com/#iari"
-        },
-        {
-          "@id": "https://johanajnabi.com/#bckv"
-        }
-      ],
-      "hasCredential": [
-        {
-          "@type": "EducationalOccupationalCredential",
-          "name": "M.Sc. in Molecular Biology and Biotechnology",
-          "credentialCategory": "degree",
-          "educationalLevel": "Master's degree",
-          "dateCreated": "2019",
-          "recognizedBy": {
-            "@id": "https://johanajnabi.com/#iari"
-          }
-        },
-        {
-          "@type": "EducationalOccupationalCredential",
-          "name": "B.Sc. (Hons.) in Agriculture",
-          "credentialCategory": "degree",
-          "educationalLevel": "Bachelor's degree",
-          "dateCreated": "2017",
-          "recognizedBy": {
-            "@id": "https://johanajnabi.com/#bckv"
-          }
-        },
-        {
-          "@type": "EducationalOccupationalCredential",
-          "name": "ASRB-NET, Agricultural Biotechnology (Lectureship)",
-          "credentialCategory": "certification",
-          "dateCreated": "2020",
-          "recognizedBy": {
-            "@type": "Organization",
-            "name": "Agricultural Scientists Recruitment Board (ASRB)"
-          }
-        },
-        {
-          "@type": "EducationalOccupationalCredential",
-          "name": "Joint CSIR-UGC NET, Life Sciences (All India Rank 20)",
-          "credentialCategory": "certification",
-          "dateCreated": "2019",
-          "recognizedBy": {
-            "@type": "Organization",
-            "name": "Council of Scientific and Industrial Research (CSIR) and University Grants Commission (UGC)"
-          }
-        },
-        {
-          "@type": "EducationalOccupationalCredential",
-          "name": "GATE XL, Life Sciences (All India Rank 8)",
-          "credentialCategory": "certification",
-          "dateCreated": "2019",
-          "recognizedBy": {
-            "@type": "Organization",
-            "name": "Graduate Aptitude Test in Engineering (GATE)"
-          }
-        },
-        {
-          "@type": "EducationalOccupationalCredential",
-          "name": "ICAR AICE-JRF/SRF, Agricultural Biotechnology (All India Rank 3)",
-          "credentialCategory": "certification",
-          "dateCreated": "2019",
-          "recognizedBy": {
-            "@type": "Organization",
-            "name": "Indian Council of Agricultural Research (ICAR)"
-          }
-        }
-      ],
-      "award": [
-        "Paeonia Foundation Travel Award, MBI Conference: Mechanobiology in Health and Disease, National University of Singapore (2023)",
-        "ICMR Junior Research Fellowship, Life Sciences, Indian Council of Medical Research (2019)",
-        "DBT-BCIL Junior Research Fellowship, Biotechnology, Department of Biotechnology, Government of India (2019)",
-        "CSIR Junior Research Fellowship, Life Sciences, Council of Scientific and Industrial Research, All India Rank 20 (2019)",
-        "ICAR AIEEA-PG Scholarship, Plant Biotechnology, Indian Council of Agricultural Research, All India Rank 1 (2017)"
-      ],
-      "identifier": {
-        "@type": "PropertyValue",
-        "propertyID": "ORCID",
-        "value": "0000-0002-9437-9300",
-        "url": "https://orcid.org/0000-0002-9437-9300"
-      },
-      "sameAs": [
-        "https://orcid.org/0000-0002-9437-9300",
-        "https://scholar.google.com/citations?user=4yT9DRcAAAAJ",
-        "https://www.scopus.com/authid/detail.uri?authorId=57465750500",
-        "https://www.ncbi.nlm.nih.gov/myncbi/johan.ajnabi.2/bibliography/public/",
-        "https://www.researchgate.net/profile/Johan-Ajnabi",
-        "https://in.linkedin.com/in/johanajnabi",
-        "https://github.com/johanajnabi",
-        "https://bsky.app/profile/johanajnabi.com",
-        "https://x.com/jo_ajnabi"
-      ],
-      "knowsAbout": [
-        "Mechanobiology",
-        "Mechanotransduction",
-        "Epigenetic regulation",
-        "DNMT3A",
-        "Cutaneous wound healing",
-        "Skin regeneration",
-        "Keratinocyte stem cell biology",
-        "Cytoskeletal dynamics",
-        "Integrin signaling",
-        "Chromatin regulation",
-        "Spatial transcriptomics",
-        "Translational skin biology"
-      ],
-      "subjectOf": {
-        "@type": "CreativeWork",
-        "headline": "Research Spotlight: Featured by Epithelial Mechanics Fan Club",
-        "url": "https://bsky.app/profile/epimechfc.bsky.social/post/3mmlfary5722s",
-        "datePublished": "2026-05-24T06:59:26+00:00",
-        "author": {
-          "@type": "Organization",
-          "name": "Epithelial Mechanics Fan Club",
-          "url": "https://bsky.app/profile/epimechfc.bsky.social"
-        },
-        "about": {
-          "@id": "https://johanajnabi.com/#johan"
-        }
-      },
-      "nationality": {
-        "@type": "Country",
-        "name": "India"
-      },
-      "contactPoint": {
-        "@id": "https://johanajnabi.com/contact/#professional-contact"
-      },
-      "mainEntityOfPage": {
-        "@id": "https://johanajnabi.com/#webpage"
-      }
-    },
-    {
-      "@type": "ImageObject",
-      "@id": "https://johanajnabi.com/#portrait",
-      "url": "https://johanajnabi.com/assets/profile.webp",
-      "contentUrl": "https://johanajnabi.com/assets/profile.webp",
-      "width": 919,
-      "height": 919,
-      "caption": "Johan Ajnabi"
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://johanajnabi.com/#website",
-      "url": "https://johanajnabi.com/",
-      "name": "Johan Ajnabi",
-      "alternateName": "johanajnabi.com",
-      "description": "Research website of Johan Ajnabi: skin mechanobiology, epigenetic regulation, and wound repair.",
-      "publisher": {
-        "@id": "https://johanajnabi.com/#johan"
-      },
-      "about": {
-        "@id": "https://johanajnabi.com/#johan"
-      },
-      "inLanguage": "en"
-    },
-    {
-      "@type": "ContactPoint",
-      "@id": "https://johanajnabi.com/contact/#professional-contact",
-      "contactType": "research and collaboration inquiries",
-      "email": "contact@johanajnabi.com",
-      "url": "https://johanajnabi.com/contact/",
-      "availableLanguage": [
-        "en"
-      ]
-    },
-    {
-      "@type": "ResearchOrganization",
-      "@id": "https://johanajnabi.com/#instem",
-      "name": "BRIC-Institute for Stem Cell Science and Regenerative Medicine (inStem)",
-      "alternateName": "inStem",
-      "url": "https://instem.res.in/",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Bengaluru",
-        "addressRegion": "Karnataka",
-        "addressCountry": "IN"
-      }
-    },
-    {
-      "@type": "CollegeOrUniversity",
-      "@id": "https://johanajnabi.com/#shiv-nadar",
-      "name": "Shiv Nadar Institution of Eminence",
-      "url": "https://snu.edu.in/",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Greater Noida",
-        "addressRegion": "Uttar Pradesh",
-        "addressCountry": "IN"
-      }
-    },
-    {
-      "@type": [
-        "CollegeOrUniversity",
-        "ResearchOrganization"
-      ],
-      "@id": "https://johanajnabi.com/#iari",
-      "name": "ICAR-Indian Agricultural Research Institute",
-      "alternateName": "IARI",
-      "url": "https://www.iari.res.in/",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "New Delhi",
-        "addressCountry": "IN"
-      }
-    },
-    {
-      "@type": "CollegeOrUniversity",
-      "@id": "https://johanajnabi.com/#bckv",
-      "name": "Bidhan Chandra Krishi Viswavidyalaya",
-      "alternateName": "BCKV",
-      "url": "https://www.bckv.edu.in/",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Mohanpur",
-        "addressRegion": "West Bengal",
-        "addressCountry": "IN"
-      }
-    },
+    {% include schema/person.json %},
+    {% include schema/website.json %},
     {
       "@type": "ProfilePage",
       "@id": "https://johanajnabi.com/academic/#webpage",
@@ -333,29 +44,13 @@
       "primaryImageOfPage": {
         "@id": "https://johanajnabi.com/#portrait"
       },
-      "dateModified": "2026-11-29T12:00:00+05:30",
+      "dateModified": "{% include page-modified.html p=page %}",
       "mainEntity": {
         "@id": "https://johanajnabi.com/#johan"
       },
       "description": "Academic profile of Johan Ajnabi: flagship research, publications, technical toolkit, education and experience, awards, and talks."
     },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://johanajnabi.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Academic",
-          "item": "https://johanajnabi.com/academic/"
-        }
-      ]
-    },
+    {% include schema/breadcrumbs.json %},
     {
       "@type": "Event",
       "@id": "https://johanajnabi.com/academic/#mbi2023",
@@ -538,7 +233,6 @@
   ]
 }
   </script>
-
 </head>
 
 <body id="top" class="academic-page">
@@ -547,42 +241,7 @@
 <!-- =====================
      SITE NAV
 ===================== -->
-<header class="site-nav">
-  <div class="site-nav__inner">
-    <a href="/" class="brand">Johan Ajnabi</a>
-
-    <button class="menu-toggle" aria-label="Open menu">
-      &#9776;
-    </button>
-
-    <nav class="site-links" aria-label="Primary">
-      <a href="/">Home</a>
-      <a href="/academic/" class="active" aria-current="page">Academic</a>
-      <a href="/projects/">Projects</a>
-      <a href="/publications/">Publications</a>
-      <a href="/beyond/">Beyond</a>
-      <a href="/contact/">Contact</a>
-      <a href="/assets/CV-Johan.pdf" target="_blank" rel="noopener noreferrer">CV</a>
-    </nav>
-
-    <button class="theme-toggle" aria-label="Switch to dark mode">
-      <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path></svg>
-      <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
-    </button>
-  </div>
-</header>
-
-<nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
-  <a href="/">Home</a>
-  <a href="/academic/" class="active" aria-current="page">Academic</a>
-  <a href="/projects/">Projects</a>
-  <a href="/publications/">Publications</a>
-  <a href="/beyond/">Beyond</a>
-  <a href="/contact/">Contact</a>
-  <a href="/assets/CV-Johan.pdf" target="_blank" rel="noopener noreferrer">CV</a>
-</nav>
-
-<div class="menu-overlay" id="menuOverlay"></div>
+{% include site-nav.html %}
 
 <main id="main-content" tabindex="-1" class="shell shell--wide page-stack">
   <!-- =====================
@@ -724,92 +383,18 @@
   <!-- =====================
        PUBLICATIONS
   ====================== -->
+  {% include publications/stats.html %}
   <section id="publications" class="section reveal">
     <p class="eyebrow">Publications</p>
     <h2>Selected publications</h2>
     <p class="lead lead--compact">
-      The four publications below are the ones most directly tied to the work above.
+      The {{ stats_selected }} publications below are the ones most directly tied to the work above.
     </p>
 
-    <div class="selected-publications">
-      <article class="card feature-card">
-        <div class="publication-card-top">
-          <p class="eyebrow eyebrow--sm">First-author preprint</p>
-          <div class="publication-source" aria-label="Publication source: bioRxiv">
-            <img class="publication-source__logo" src="/assets/publication-logos/biorxiv-logo.png" alt="bioRxiv logo" width="58" height="20" loading="lazy" decoding="async">
-            <span class="publication-source__name">Preprint</span>
-          </div>
-        </div>
-        <h3>Actin-dependent mechanotransduction controls DNMT3A partitioning during wound healing</h3>
-        <p>
-          Defines a mechanotransduction-driven route from wound-induced actin remodeling and
-          ERK1/2 signaling to nucleocytoplasmic control of an epigenetic regulator.
-        </p>
-        <div class="card-links">
-          <a href="https://doi.org/10.64898/2026.01.15.699481" target="_blank" rel="noopener noreferrer">View preprint</a>
-          <a href="/projects/dnmt3a-mechanotransduction/" class="secondary-link">Project page</a>
-        </div>
-      </article>
-
-      <article class="card feature-card">
-        <div class="publication-card-top">
-          <p class="eyebrow eyebrow--sm">Spatial transcriptomics</p>
-          <div class="publication-source" aria-label="Publication source: Clinical and Translational Immunology">
-            <img class="publication-source__logo" src="/assets/publication-logos/wiley-logo.svg" alt="Wiley logo" width="48" height="10" loading="lazy" decoding="async">
-            <span class="publication-source__name">Clinical & Translational Immunology</span>
-          </div>
-        </div>
-        <h3>Spatial transcriptomic analysis of NB-UVB-treated vitiligo skin</h3>
-        <p>
-          Uses spatial transcriptomics and validation in patient tissue to resolve treatment-linked
-          immune-state remodeling in the cutaneous landscape.
-        </p>
-        <div class="card-links">
-          <a href="https://doi.org/10.1002/cti2.70080" target="_blank" rel="noopener noreferrer">View article</a>
-          <a href="/projects/vitiligo-spatial-transcriptomics/" class="secondary-link">Project page</a>
-        </div>
-      </article>
-
-      <article class="card feature-card">
-        <div class="publication-card-top">
-          <p class="eyebrow eyebrow--sm">Stemness signaling</p>
-          <div class="publication-source" aria-label="Publication source: Cell Communication and Signaling">
-            <img class="publication-source__logo" src="/assets/publication-logos/biomed-central-logo.svg" alt="BioMed Central logo" width="58" height="14" loading="lazy" decoding="async">
-            <span class="publication-source__name">Cell Communication and Signaling</span>
-          </div>
-        </div>
-        <h3>Mindin-mediated integrin endocytosis activates STAT3 to maintain keratinocyte stemness</h3>
-        <p>
-          Connects extracellular matrix signaling, integrin trafficking, and transcriptional
-          activation to the maintenance of keratinocyte stemness.
-        </p>
-        <div class="card-links">
-          <a href="https://doi.org/10.1186/s12964-026-02970-5" target="_blank" rel="noopener noreferrer">View article</a>
-          <a href="/projects/keratinocyte-stemness/" class="secondary-link">Project page</a>
-        </div>
-      </article>
-
-      <article class="card feature-card">
-        <div class="publication-card-top">
-          <p class="eyebrow eyebrow--sm">Epithelial plasticity</p>
-          <div class="publication-source" aria-label="Publication source: Cell Reports">
-            <img class="publication-source__logo" src="/assets/publication-logos/cell-press-logo.png" alt="Cell Press logo" width="68" height="13" loading="lazy" decoding="async">
-            <span class="publication-source__name">Cell Reports</span>
-          </div>
-        </div>
-        <h3>Snail maintains epithelial stem/progenitor states through Mindin signaling</h3>
-        <p>
-          Identifies an autocrine Snail-Mindin signaling loop that sustains epithelial stemness
-          in normal skin and carcinoma-associated contexts.
-        </p>
-        <div class="card-links">
-          <a href="https://doi.org/10.1016/j.celrep.2022.111390" target="_blank" rel="noopener noreferrer">View article</a>
-        </div>
-      </article>
-    </div>
+    {% include publications/selected-cards.html %}
 
     <p class="actions actions--center">
-      <span>The full publication record, 2019&ndash;2026, is on <span class="nowrap">the <a href="/publications/"><strong>Publications page&nbsp;&rarr;</strong></a></span></span>
+      <span>The full publication record, {{ stats_year_min }}&ndash;{{ stats_year_max }}, is on <span class="nowrap">the <a href="/publications/"><strong>Publications page&nbsp;&rarr;</strong></a></span></span>
     </p>
   </section>
 
@@ -1410,20 +995,10 @@
   <!-- =====================
        FOOTER
   ====================== -->
-  <footer class="site-footer">
-    &copy; 2026 Johan Ajnabi &middot; <a href="/contact/">Contact</a> &middot; Last updated November 29, 2026
-  </footer>
+  {% include site-footer.html %}
 
 </main>
 
-<script src="/js/global.js?v=20261129b" defer></script>
-
-<a href="#top"
-   id="back-to-top"
-   class="back-to-top"
-   aria-label="Back to top">
-  &#8593; Top
-</a>
-<script data-goatcounter="https://johanajnabi.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+{% include page-end.html %}
 </body>
 </html>

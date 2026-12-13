@@ -1,0 +1,16 @@
+{%- comment -%}
+Prints a page's "date modified" (ISO date-time). It is the page's own
+date_modified, or the latest "added" date in _data/publications.yml if
+that is newer: on pages with publication_dates: true, of any paper; on a
+project page with publication_project: <slug>, of that project's papers.
+Use: {% include page-modified.html p=page %}
+{%- endcomment -%}
+{%- assign pm = include.p.date_modified -%}
+{%- assign pm_pubs = nil -%}
+{%- if include.p.publication_dates -%}{%- assign pm_pubs = site.data.publications -%}
+{%- elsif include.p.publication_project -%}{%- assign pm_pubs = site.data.publications | where: "project", include.p.publication_project -%}{%- endif -%}
+{%- if pm_pubs -%}
+{%- assign added = pm_pubs | map: "added" | compact | sort | last -%}
+{%- if added -%}{%- assign added = added | date: "%Y-%m-%d" -%}{%- assign pm_day = pm | slice: 0, 10 -%}
+{%- if added > pm_day -%}{%- assign pm = added | append: "T12:00:00+05:30" -%}{%- endif -%}{%- endif -%}
+{%- endif -%}{{ pm }}

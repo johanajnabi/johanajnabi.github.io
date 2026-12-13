@@ -1,0 +1,13 @@
+{%- comment -%}
+Structured data for the publications in _data/publications.yml.
+Publications page, all of them:  {% include schema/works.json %}
+Project page, only its own:      {% include schema/works.json project=page.publication_project %}
+(a paper belongs to a project through its "project:" field).
+Each work is printed with a comma in front of it, so put this include
+straight after the previous item, with no comma of your own. A project
+with no papers then prints nothing and the JSON stays valid.
+{%- endcomment -%}
+{%- if include.project -%}{%- assign works_list = site.data.publications | where: "project", include.project -%}{%- else -%}{%- assign works_list = site.data.publications -%}{%- endif -%}
+{%- for pub in works_list %},
+    {% include schema/work.json -%}
+{%- endfor -%}

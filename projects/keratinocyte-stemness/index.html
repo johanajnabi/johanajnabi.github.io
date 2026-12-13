@@ -1,69 +1,31 @@
+---
+# Page details. Used by _includes/head.html (title, link previews), the
+# menu (nav), the breadcrumbs (crumb) and the sitemap. When you change this
+# page's content, update date_modified (search engines see it).
+# publication_project: papers in _data/publications.yml with this
+# "project:" are added to this page's structured data, and a newly
+# "added" one also moves its date modified.
+layout: null
+title: "Keratinocyte Stemness and Mindin-Integrin-STAT3 Signaling | Johan Ajnabi"
+description: "A flagship research project by Johan Ajnabi on Mindin-integrin-STAT3 signaling and the maintenance of keratinocyte stemness in epidermal systems."
+social_description: "A project page on extracellular signaling, integrin trafficking, and transcriptional control of keratinocyte stemness."
+social_image: "/assets/social/keratinocyte-stemness-og.jpg"
+social_image_alt: "Social preview card for Johan Ajnabi's keratinocyte stemness project"
+og_type: "article"
+nav: projects
+crumb: "Keratinocyte Stemness and Mindin-Integrin-STAT3 Signaling"
+publication_project: keratinocyte-stemness
+date_modified: "2026-11-15T17:16:00+05:30"
+sitemap:
+  changefreq: yearly
+  priority: 0.7
+sitemap_order: 9
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  {% include head.html %}
 
-  <!-- =====================
-       CORE META
-  ====================== -->
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="color-scheme" content="light dark">
-  <script>
-  (function () {
-    try {
-      var stored = localStorage.getItem("theme");
-      if (stored === "dark" || stored === "light") {
-        document.documentElement.setAttribute("data-theme", stored);
-      }
-    } catch (e) {}
-  })();
-</script>
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="robots" content="index, follow, max-image-preview:large">
-<!-- =====================
-       SEO
-  ====================== -->
-  <title>Keratinocyte Stemness and Mindin-Integrin-STAT3 Signaling | Johan Ajnabi</title>
-  <meta name="description"
-        content="A flagship research project by Johan Ajnabi on Mindin-integrin-STAT3 signaling and the maintenance of keratinocyte stemness in epidermal systems.">
-  <link rel="canonical" href="https://johanajnabi.com/projects/keratinocyte-stemness/">
-
-  <!-- =====================
-       OPEN GRAPH
-  ====================== -->
-  <meta property="og:type" content="article">
-  <meta property="og:site_name" content="Johan Ajnabi">
-  <meta property="og:title" content="Keratinocyte Stemness and Mindin-Integrin-STAT3 Signaling | Johan Ajnabi">
-  <meta property="og:description"
-        content="A project page on extracellular signaling, integrin trafficking, and transcriptional control of keratinocyte stemness.">
-  <meta property="og:url" content="https://johanajnabi.com/projects/keratinocyte-stemness/">
-  <meta property="og:image" content="https://johanajnabi.com/assets/social/keratinocyte-stemness-og.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Social preview card for Johan Ajnabi's keratinocyte stemness project">
-
-  <!-- =====================
-       TWITTER
-  ====================== -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Keratinocyte Stemness and Mindin-Integrin-STAT3 Signaling | Johan Ajnabi">
-  <meta name="twitter:description"
-        content="A project page on extracellular signaling, integrin trafficking, and transcriptional control of keratinocyte stemness.">
-  <meta name="twitter:image" content="https://johanajnabi.com/assets/social/keratinocyte-stemness-og.jpg">
-  <meta name="twitter:image:alt" content="Social preview card for Johan Ajnabi's keratinocyte stemness project">
-  <meta name="twitter:creator" content="@jo_ajnabi">
-
-  <!-- =====================
-       ICON + STYLES
-  ====================== -->
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/style.css?v=20261129b">
-
-  <!-- =====================
-       STRUCTURED DATA
-  ====================== -->
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -106,7 +68,7 @@
       "mainEntity": {
         "@id": "https://johanajnabi.com/projects/keratinocyte-stemness/#project"
       },
-      "dateModified": "2026-11-15T17:16:00+05:30"
+      "dateModified": "{% include page-modified.html p=page %}"
     },
     {
       "@type": "CreativeWork",
@@ -300,235 +262,12 @@
           ]
         }
       ]
-    },
-    {
-      "@type": "ScholarlyArticle",
-      "@id": "https://doi.org/10.1016/j.celrep.2022.111390",
-      "headline": "Snail maintains the stem/progenitor state of skin epithelial cells and carcinomas through the autocrine effect of matricellular protein Mindin",
-      "name": "Snail maintains the stem/progenitor state of skin epithelial cells and carcinomas through the autocrine effect of matricellular protein Mindin",
-      "url": "https://doi.org/10.1016/j.celrep.2022.111390",
-      "identifier": {
-        "@type": "PropertyValue",
-        "propertyID": "DOI",
-        "value": "10.1016/j.celrep.2022.111390"
-      },
-      "author": [
-        {
-          "@type": "Person",
-          "name": "K. Badarinath"
-        },
-        {
-          "@type": "Person",
-          "name": "B. Dam"
-        },
-        {
-          "@type": "Person",
-          "name": "S. Kataria"
-        },
-        {
-          "@type": "Person",
-          "name": "R. K. Zirmire"
-        },
-        {
-          "@type": "Person",
-          "name": "R. Dey"
-        },
-        {
-          "@type": "Person",
-          "name": "G. Kansagara"
-        },
-        {
-          "@type": "Person",
-          "@id": "https://johanajnabi.com/#johan",
-          "name": "Johan Ajnabi",
-          "url": "https://johanajnabi.com/"
-        },
-        {
-          "@type": "Person",
-          "name": "A. Hegde"
-        },
-        {
-          "@type": "Person",
-          "name": "R. Singh"
-        },
-        {
-          "@type": "Person",
-          "name": "T. Masudi"
-        },
-        {
-          "@type": "Person",
-          "name": "J. Sambath"
-        },
-        {
-          "@type": "Person",
-          "name": "S. P. Sachithanandan"
-        },
-        {
-          "@type": "Person",
-          "name": "P. Kumar"
-        },
-        {
-          "@type": "Person",
-          "name": "A. Gulyani"
-        },
-        {
-          "@type": "Person",
-          "name": "Y.-W. He"
-        },
-        {
-          "@type": "Person",
-          "name": "S. Krishna"
-        },
-        {
-          "@type": "Person",
-          "name": "C. Jamora"
-        }
-      ],
-      "datePublished": "2022",
-      "isPartOf": {
-        "@type": "Periodical",
-        "name": "Cell Reports"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Cell Press (Elsevier)"
-      },
-      "inLanguage": "en",
-      "description": "This study identifies an autocrine Snail-Mindin signaling loop that sustains epithelial stemness in both normal skin and carcinoma contexts.",
-      "keywords": [
-        "Western blotting",
-        "qPCR validation"
-      ],
-      "isAccessibleForFree": true,
-      "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
-      "image": "https://johanajnabi.com/assets/figures/badarinath-et-al-2022-fig-1.webp",
-      "about": {
-        "@id": "https://johanajnabi.com/projects/keratinocyte-stemness/#project"
-      }
-    },
-    {
-      "@type": "ScholarlyArticle",
-      "@id": "https://doi.org/10.1186/s12964-026-02970-5",
-      "headline": "Mindin-mediated αM-integrin endocytosis activates STAT3 to maintain keratinocyte stemness",
-      "name": "Mindin-mediated αM-integrin endocytosis activates STAT3 to maintain keratinocyte stemness",
-      "url": "https://doi.org/10.1186/s12964-026-02970-5",
-      "identifier": {
-        "@type": "PropertyValue",
-        "propertyID": "DOI",
-        "value": "10.1186/s12964-026-02970-5"
-      },
-      "author": [
-        {
-          "@type": "Person",
-          "name": "B. Dam"
-        },
-        {
-          "@type": "Person",
-          "@id": "https://johanajnabi.com/#johan",
-          "name": "Johan Ajnabi",
-          "url": "https://johanajnabi.com/"
-        },
-        {
-          "@type": "Person",
-          "name": "T. Saha"
-        },
-        {
-          "@type": "Person",
-          "name": "A. Shrivastava"
-        },
-        {
-          "@type": "Person",
-          "name": "K. Badarinath"
-        },
-        {
-          "@type": "Person",
-          "name": "A. Hegde"
-        },
-        {
-          "@type": "Person",
-          "name": "A. Dutta"
-        },
-        {
-          "@type": "Person",
-          "name": "S. Jasoria"
-        },
-        {
-          "@type": "Person",
-          "name": "S. Kataria"
-        },
-        {
-          "@type": "Person",
-          "name": "A. Singh"
-        },
-        {
-          "@type": "Person",
-          "name": "C. Jamora"
-        }
-      ],
-      "datePublished": "2026-06-03",
-      "isPartOf": {
-        "@type": "Periodical",
-        "name": "Cell Communication and Signaling"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "BioMed Central (Springer Nature)"
-      },
-      "inLanguage": "en",
-      "description": "This study shows how Mindin promotes integrin endocytosis and endosomal activation of STAT3 to sustain keratinocyte stemness.",
-      "keywords": [
-        "Confocal imaging",
-        "Western blotting"
-      ],
-      "isAccessibleForFree": true,
-      "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
-      "image": "https://johanajnabi.com/assets/figures/dam-et-al-2026-fig-7.webp",
-      "about": {
-        "@id": "https://johanajnabi.com/projects/keratinocyte-stemness/#project"
-      }
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://johanajnabi.com/#website",
-      "url": "https://johanajnabi.com/",
-      "name": "Johan Ajnabi",
-      "alternateName": "johanajnabi.com",
-      "description": "Research website of Johan Ajnabi: skin mechanobiology, epigenetic regulation, and wound repair.",
-      "publisher": {
-        "@id": "https://johanajnabi.com/#johan"
-      },
-      "about": {
-        "@id": "https://johanajnabi.com/#johan"
-      },
-      "inLanguage": "en"
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://johanajnabi.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Projects",
-          "item": "https://johanajnabi.com/projects/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Keratinocyte Stemness and Mindin-Integrin-STAT3 Signaling",
-          "item": "https://johanajnabi.com/projects/keratinocyte-stemness/"
-        }
-      ]
-    }
+    }{% include schema/works.json project=page.publication_project %},
+    {% include schema/website.json %},
+    {% include schema/breadcrumbs.json %}
   ]
 }
   </script>
-
 </head>
 <body id="top" class="project-page">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -536,42 +275,7 @@
 <!-- =====================
      SITE NAV
 ===================== -->
-<header class="site-nav">
-  <div class="site-nav__inner">
-    <a href="/" class="brand">Johan Ajnabi</a>
-
-    <button class="menu-toggle" aria-label="Open menu">
-      &#9776;
-    </button>
-
-    <nav class="site-links" aria-label="Primary">
-      <a href="/">Home</a>
-      <a href="/academic/">Academic</a>
-      <a href="/projects/" class="active" aria-current="page">Projects</a>
-      <a href="/publications/">Publications</a>
-      <a href="/beyond/">Beyond</a>
-      <a href="/contact/">Contact</a>
-      <a href="/assets/CV-Johan.pdf" target="_blank" rel="noopener noreferrer">CV</a>
-    </nav>
-
-    <button class="theme-toggle" aria-label="Switch to dark mode">
-      <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path></svg>
-      <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
-    </button>
-  </div>
-</header>
-
-<nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
-  <a href="/">Home</a>
-  <a href="/academic/">Academic</a>
-  <a href="/projects/" class="active" aria-current="page">Projects</a>
-  <a href="/publications/">Publications</a>
-  <a href="/beyond/">Beyond</a>
-  <a href="/contact/">Contact</a>
-  <a href="/assets/CV-Johan.pdf" target="_blank" rel="noopener noreferrer">CV</a>
-</nav>
-
-<div class="menu-overlay" id="menuOverlay"></div>
+{% include site-nav.html %}
 
 <main id="main-content" tabindex="-1" class="shell shell--wide page-stack">
 
@@ -916,20 +620,9 @@
   <!-- =====================
        FOOTER
   ====================== -->
-  <footer class="site-footer">
-    &copy; 2026 Johan Ajnabi &middot; <a href="/contact/">Contact</a> &middot; Last updated November 29, 2026
-  </footer>
+  {% include site-footer.html %}
 </main>
 
-<script src="/js/global.js?v=20261129b" defer></script>
-
-<a href="#top"
-   id="back-to-top"
-   class="back-to-top"
-   aria-label="Back to top">
-  &#8593; Top
-</a>
-
-<script data-goatcounter="https://johanajnabi.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+{% include page-end.html %}
 </body>
 </html>

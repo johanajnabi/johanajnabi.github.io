@@ -1,0 +1,30 @@
+{%- comment -%}
+Structured data: the breadcrumb trail (Home > Section > Page), built from
+the page address. Each level's name is the "crumb" in that page's front
+matter, so a new page only needs its own crumb.
+Use inside a page's "@graph": {% include schema/breadcrumbs.json %}
+{%- endcomment -%}
+{%- assign parts = page.url | split: "/" -%}
+    {
+      "@type": "BreadcrumbList",
+      "@id": "{{ site.site_root }}{{ page.url }}#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "{{ site.site_root }}/"
+        }
+{%- assign path = "/" -%}
+{%- for part in parts offset: 1 -%}
+  {%- assign path = path | append: part | append: "/" -%}
+  {%- assign level = site.pages | where: "url", path | first %},
+        {
+          "@type": "ListItem",
+          "position": {{ forloop.index | plus: 1 }},
+          "name": {{ level.crumb | jsonify }},
+          "item": "{{ site.site_root }}{{ path }}"
+        }
+{%- endfor %}
+      ]
+    }

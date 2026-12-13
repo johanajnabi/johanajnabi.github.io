@@ -1,0 +1,22 @@
+{%- comment -%}
+The "At a glance" lines on the Publications page, counted from the list.
+{%- endcomment -%}
+{%- assign all_pubs = site.data.publications -%}
+{%- assign fa = all_pubs | where_exp: "p", "p.first_author" | where_exp: "p", "p.type != 'thesis'" -%}
+{%- assign peer = all_pubs | where: "type", "article" | where_exp: "p", "p.first_author != true" -%}
+{%- assign collab_pre = all_pubs | where: "type", "preprint" | where_exp: "p", "p.first_author != true" -%}
+{%- assign theses = all_pubs | where: "type", "thesis" -%}
+{%- if fa.size == 1 -%}{%- assign p = fa | first %}
+        <li><strong>1 first-author</strong> {% if p.type == "preprint" %}preprint{% else %}article{% endif %} ({{ p.journal | escape }}, {{ p.year }}){% if p.topic %} on {{ p.topic }}{% endif %}.</li>
+{%- elsif fa.size > 1 -%}{%- assign ys = fa | map: "year" | sort %}
+        <li><strong>{{ fa.size }} first-author</strong> publications, {{ ys | first }}{% if ys.first != ys.last %}&ndash;{{ ys | last }}{% endif %}.</li>
+{%- endif -%}
+{%- if peer.size > 0 -%}{%- assign ys = peer | map: "year" | sort %}
+        <li><strong>{{ peer.size }} peer-reviewed</strong> collaborative article{% if peer.size != 1 %}s{% endif %}, {{ ys | first }}{% if ys.first != ys.last %}&ndash;{{ ys | last }}{% endif %}.</li>
+{%- endif -%}
+{%- if collab_pre.size > 0 -%}{%- assign ys = collab_pre | map: "year" | sort %}
+        <li><strong>{{ collab_pre.size }} collaborative</strong> preprint{% if collab_pre.size != 1 %}s{% endif %}, {{ ys | first }}{% if ys.first != ys.last %}&ndash;{{ ys | last }}{% endif %}.</li>
+{%- endif -%}
+{%- for p in theses %}
+        <li><strong>1 MSc thesis</strong> ({{ p.short_venue | default: p.journal }}, {{ p.year }}){% if p.topic %} on {{ p.topic }}{% endif %}.</li>
+{%- endfor -%}

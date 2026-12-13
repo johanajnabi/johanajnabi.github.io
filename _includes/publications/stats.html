@@ -1,0 +1,21 @@
+{%- comment -%}
+Counts used in sentences on Publications and Academic. Sets:
+  stats_lead       e.g. "Seven publications and one MSc thesis"
+  stats_selected   e.g. "four" (cards on the Academic page)
+  stats_year_min, stats_year_max   e.g. 2019, 2026
+{%- endcomment -%}
+{%- assign words = "zero,one,two,three,four,five,six,seven,eight,nine,ten,eleven,twelve,thirteen,fourteen,fifteen,sixteen,seventeen,eighteen,nineteen,twenty" | split: "," -%}
+{%- assign all_pubs = site.data.publications -%}
+{%- assign theses = all_pubs | where: "type", "thesis" -%}
+{%- assign papers = all_pubs | where_exp: "p", "p.type != 'thesis'" -%}
+{%- assign selected_pubs = all_pubs | where_exp: "p", "p.selected" -%}
+{%- assign years = all_pubs | map: "year" | sort -%}
+{%- assign stats_year_min = years | first -%}
+{%- assign stats_year_max = years | last -%}
+{%- assign n = papers | size -%}{%- if n <= 20 -%}{%- assign w = words[n] -%}{%- else -%}{%- assign w = n -%}{%- endif -%}
+{%- assign stats_lead = w | capitalize | append: " publication" -%}{%- if n != 1 -%}{%- assign stats_lead = stats_lead | append: "s" -%}{%- endif -%}
+{%- assign t = theses | size -%}
+{%- if t > 0 -%}{%- if t <= 20 -%}{%- assign tw = words[t] -%}{%- else -%}{%- assign tw = t -%}{%- endif -%}
+  {%- assign stats_lead = stats_lead | append: " and " | append: tw | append: " MSc thes" -%}{%- if t == 1 -%}{%- assign stats_lead = stats_lead | append: "is" -%}{%- else -%}{%- assign stats_lead = stats_lead | append: "es" -%}{%- endif -%}
+{%- endif -%}
+{%- assign s = selected_pubs | size -%}{%- if s <= 20 -%}{%- assign stats_selected = words[s] -%}{%- else -%}{%- assign stats_selected = s -%}{%- endif -%}

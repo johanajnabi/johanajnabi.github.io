@@ -1,0 +1,19 @@
+# Site settings for johanajnabi.com.
+# GitHub Pages builds the site with Jekyll on every push. The shared pieces
+# live in _includes/; each page's own details are in the front matter block
+# (between the --- lines) at the top of that page.
+
+# Address used for canonical links, link previews, structured data and the
+# sitemap.
+site_root: "https://johanajnabi.com"
+
+# Dates on the site (footer "Last updated", copyright year) use this zone.
+timezone: Asia/Kolkata
+
+# Files kept in the repository but not published. CNAME is GitHub's own
+# custom-domain setting; the README files are notes for the repository.
+exclude:
+  - CNAME
+  - README.MD
+  - assets/figures/README.md
+  - assets/publication-logos/README.md

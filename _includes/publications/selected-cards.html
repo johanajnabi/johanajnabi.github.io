@@ -1,0 +1,29 @@
+{%- comment -%}
+Academic page: one card for each publication with a "selected" block,
+in the order given by selected.order.
+{%- endcomment -%}
+<div class="selected-publications">
+{%- assign chosen = site.data.publications | where_exp: "p", "p.selected" | sort: "selected.order" -%}
+{%- for pub in chosen %}
+{%- include publications/url.html %}
+      <article class="card feature-card">
+        <div class="publication-card-top">
+          <p class="eyebrow eyebrow--sm">{{ pub.selected.eyebrow }}</p>
+          <div class="publication-source" aria-label="Publication source: {{ pub.selected.source_label | default: pub.journal | escape }}">
+            <img class="publication-source__logo" src="/assets/publication-logos/{{ pub.logo.file }}" alt="{{ pub.logo.alt | escape }}" width="{{ pub.logo.width }}" height="{{ pub.logo.height }}" loading="lazy" decoding="async">
+            <span class="publication-source__name">{{ pub.selected.source_name }}</span>
+          </div>
+        </div>
+        <h3>{{ pub.selected.title }}</h3>
+        <p>
+          {{ pub.selected.blurb }}
+        </p>
+        <div class="card-links">
+          <a href="{{ pub_link }}" target="_blank" rel="noopener noreferrer">{% if pub.type == "preprint" %}View preprint{% else %}View article{% endif %}</a>
+{%- if pub.project and pub.selected.project_link != false %}
+          <a href="/projects/{{ pub.project }}/" class="secondary-link">Project page</a>
+{%- endif %}
+        </div>
+      </article>
+{%- endfor %}
+    </div>

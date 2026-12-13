@@ -1,0 +1,6 @@
+{%- comment -%}
+Sets pub_url (the DOI address, or url: for items without a DOI) and
+pub_link (where the title links) for the publication in "pub".
+{%- endcomment -%}
+{%- if pub.doi -%}{%- assign pub_url = "https://doi.org/" | append: pub.doi -%}{%- else -%}{%- assign pub_url = pub.url -%}{%- endif -%}
+{%- assign pub_link = pub.link | default: pub_url -%}

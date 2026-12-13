@@ -1,72 +1,26 @@
+---
+# Built on every push from the pages' front matter: every page with a
+# "sitemap:" block is listed, with lastmod from its date modified (see _includes/page-modified.html).
+# The CV is listed by hand below.
+layout: null
+---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- assign listed = site.pages | where_exp: "p", "p.sitemap" | sort: "sitemap_order" %}
+{%- for p in listed %}
+  <url>
+    <loc>{{ site.site_root }}{{ p.url }}</loc>
+    <lastmod>{% capture pm %}{% include page-modified.html p=p %}{% endcapture %}{{ pm | slice: 0, 10 }}</lastmod>
+    <changefreq>{{ p.sitemap.changefreq }}</changefreq>
+    <priority>{{ p.sitemap.priority }}</priority>
+  </url>
+{%- endfor %}
 
-  <!-- Home -->
+  <!-- CV PDF: update lastmod when you replace the file -->
   <url>
-    <loc>https://johanajnabi.com/</loc>
-    <lastmod>2026-11-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
-
-  <!-- Top-level sections -->
-  <url>
-    <loc>https://johanajnabi.com/academic/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://johanajnabi.com/publications/</loc>
-    <lastmod>2026-11-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://johanajnabi.com/projects/</loc>
-    <lastmod>2026-10-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://johanajnabi.com/beyond/</loc>
-    <lastmod>2026-10-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://johanajnabi.com/contact/</loc>
-    <lastmod>2026-11-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- Project sub-pages -->
-  <url>
-    <loc>https://johanajnabi.com/projects/dnmt3a-mechanotransduction/</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://johanajnabi.com/projects/vitiligo-spatial-transcriptomics/</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://johanajnabi.com/projects/keratinocyte-stemness/</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <!-- CV PDF (prominently linked, publicly indexable) -->
-  <url>
-    <loc>https://johanajnabi.com/assets/CV-Johan.pdf</loc>
+    <loc>{{ site.site_root }}/assets/CV-Johan.pdf</loc>
     <lastmod>2026-11-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
-
 </urlset>

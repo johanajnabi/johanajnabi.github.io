@@ -1,0 +1,19 @@
+{%- comment -%}
+Scripts and the "Top" button at the end of every page, plus the GoatCounter
+visitor counter. The ?v= value changes automatically on every push, so
+browsers always fetch the current scripts. Options:
+  {% include page-end.html %}                       most pages
+  {% include page-end.html publications=true %}     also loads js/publications.js
+  {% include page-end.html no_top_button=true %}    pages without the Top button
+{%- endcomment -%}
+{%- assign v = site.time | date: "%Y%m%d%H%M" -%}
+<script src="/js/global.js?v={{ v }}" defer></script>
+{% if include.publications %}<script src="/js/publications.js?v={{ v }}" defer></script>
+{% endif %}
+{% unless include.no_top_button %}<a href="#top"
+   id="back-to-top"
+   class="back-to-top"
+   aria-label="Back to top">
+  &#8593; Top
+</a>
+{% endunless %}<script data-goatcounter="https://johanajnabi.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
