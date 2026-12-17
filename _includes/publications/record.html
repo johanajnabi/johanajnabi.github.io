@@ -9,11 +9,12 @@ The full publication record on the Publications page: one group per year
         <h3>{{ group.name }}</h3>
 {%- for pub in group.items %}
 {%- include publications/url.html %}
-        <div class="pub">
+        <div class="pub" data-type="{{ pub.type }}">
           {% for a in pub.authors %}{% if a == "Ajnabi, J." %}<strong>{{ a }}</strong>{% else %}{{ a }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}
 {%- if pub.first_author %}
           <span class="first-author">&#9733; First author</span>
 {%- endif %}
+{%- include publications/new-badge.html %}
           <br>
           <em>
             <a href="{{ pub_link }}" target="_blank" rel="noopener noreferrer">
@@ -29,6 +30,7 @@ The full publication record on the Publications page: one group per year
             </span>
 {%- endif %}
           </div>
+{%- include publications/cite.html %}
           <div class="pub-expanded">
             <p class="pub-details-heading">Abstract</p>
 {%- for para in pub.abstract %}

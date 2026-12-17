@@ -1,0 +1,46 @@
+{%- comment -%}
+The "Cite" panel for the publication in "pub" (Publications page): a
+formatted reference (APA style) and a BibTeX entry, both built from
+_data/publications.yml. js/publications.js adds the Cite button and the
+copy and download buttons; without JavaScript the panel stays hidden.
+Optional fields used when present: volume, issue, pages, school (thesis).
+{%- endcomment -%}
+{%- include publications/url.html -%}
+{%- assign cite_title = pub.title | strip_html -%}
+{%- assign cite_venue = pub.journal | default: pub.school -%}
+{%- capture cite_authors -%}
+{%- assign n = pub.authors | size -%}
+{%- if n > 20 -%}{%- assign first = pub.authors | slice: 0, 19 -%}{{ first | join: ", " }}, &hellip; {{ pub.authors | last }}
+{%- elsif n > 1 -%}{%- assign rest = n | minus: 1 -%}{%- assign first = pub.authors | slice: 0, rest -%}{{ first | join: ", " }}, &amp; {{ pub.authors | last }}
+{%- else -%}{{ pub.authors | first }}{%- endif -%}
+{%- endcapture -%}
+{%- capture bib_authors -%}{{ pub.authors | join: " and " }}{%- endcapture -%}
+        <div class="pub-cite" hidden>
+          <p class="pub-details-heading">Cite</p>
+          <p class="pub-cite__text">{{ cite_authors }} ({{ pub.year }}). {{ cite_title | escape }}{% if pub.type == "thesis" %} [MSc thesis, {{ pub.school | escape }}]{% elsif pub.type == "preprint" %} [Preprint]{% endif %}.{% if pub.type != "thesis" %} <em>{{ cite_venue | escape }}</em>{% if pub.volume %}, <em>{{ pub.volume }}</em>{% if pub.issue %}({{ pub.issue }}){% endif %}{% endif %}{% if pub.pages %}, {{ pub.pages }}{% endif %}.{% endif %} {{ pub_url }}</p>
+          <template class="pub-cite__bibtex">
+{%- if pub.type == "thesis" %}@mastersthesis{% else %}@article{% endif %}{{ "{" }}{{ pub.id }},
+  author  = {{ "{" }}{{ bib_authors | replace: "&", "\\&" | escape }}},
+  title   = {{ "{" }}{{ cite_title | replace: "&", "\\&" | escape }}},
+{%- if pub.type == "thesis" %}
+  school  = {{ "{" }}{{ pub.school | replace: "&", "\\&" | escape }}},
+{%- else %}
+  journal = {{ "{" }}{{ pub.journal | replace: "&", "\\&" | escape }}},
+{%- endif %}
+  year    = {{ "{" }}{{ pub.year }}},
+{%- if pub.volume %}
+  volume  = {{ "{" }}{{ pub.volume }}},
+{%- endif %}
+{%- if pub.issue %}
+  number  = {{ "{" }}{{ pub.issue }}},
+{%- endif %}
+{%- if pub.pages %}
+  pages   = {{ "{" }}{{ pub.pages | replace: "–", "--" }}},
+{%- endif %}
+{%- if pub.doi %}
+  doi     = {{ "{" }}{{ pub.doi }}},
+{%- endif %}
+  url     = {{ "{" }}{{ pub_url }}}
+}
+</template>
+        </div>

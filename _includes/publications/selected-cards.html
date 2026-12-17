@@ -14,7 +14,7 @@ in the order given by selected.order.
             <span class="publication-source__name">{{ pub.selected.source_name }}</span>
           </div>
         </div>
-        <h3>{{ pub.selected.title }}</h3>
+        <h3>{{ pub.selected.title }}{% include publications/new-badge.html %}</h3>
         <p>
           {{ pub.selected.blurb }}
         </p>

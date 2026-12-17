@@ -1,0 +1,11 @@
+{%- comment -%}
+A "New" label for 60 days after the publication's "added:" date. It is
+left out once the 60 days have passed at build time, and js/global.js
+hides it in the browser after its data-until date, so it also goes away
+between pushes.
+{%- endcomment -%}
+{%- if pub.added -%}
+{%- assign new_until = pub.added | date: "%s" | plus: 5184000 -%}
+{%- assign build_s = site.time | date: "%s" | plus: 0 -%}
+{%- if build_s < new_until %} <span class="pub-new" data-until="{{ new_until | date: "%Y-%m-%d" }}">New</span>{% endif -%}
+{%- endif -%}

@@ -1,9 +1,9 @@
 /* =========================
    PUBLICATION RECORD JS
    Enhances the full publication record ("#publications" or
-   "#publication-record") with detail toggles plus filter/sort
-   controls. Loaded on the Publications page. Relocated here
-   from academic/main.js to keep all site JS in one /js/ folder.
+   "#publication-record") with detail toggles, a "Cite" panel per
+   paper, and filter/sort controls.
+   Loaded on the Publications page.
 ========================= */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -19,7 +19,9 @@ document.addEventListener("DOMContentLoaded", () => {
       const year = Number.parseInt(heading?.textContent?.trim() || "0", 10) || 0;
       const items = [...group.querySelectorAll(".pub")].map((pub) => ({
         element: pub,
-        type: /biorxiv|preprint/i.test(pub.textContent) ? "preprint" : "peer"
+        type: pub.dataset.type
+          ? (pub.dataset.type === "preprint" ? "preprint" : "peer")
+          : (/biorxiv|preprint/i.test(pub.textContent) ? "preprint" : "peer")
       }));
 
       return {
@@ -35,6 +37,39 @@ document.addEventListener("DOMContentLoaded", () => {
   let currentType = "all";
   let sortOrder = "desc";
 
+  const makeIcon = (className, pathData) => {
+    const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    const iconPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+
+    icon.setAttribute("class", className);
+    icon.setAttribute("viewBox", "0 0 24 24");
+    icon.setAttribute("aria-hidden", "true");
+    icon.setAttribute("focusable", "false");
+    iconPath.setAttribute("d", pathData);
+    icon.appendChild(iconPath);
+    return icon;
+  };
+
+  /* Brief "Copied" feedback on a button, then its old label back. */
+  const flashLabel = (button, text) => {
+    const original = button.dataset.label || button.textContent;
+
+    button.dataset.label = original;
+    button.textContent = text;
+    window.setTimeout(() => {
+      button.textContent = original;
+    }, 1800);
+  };
+
+  const copyText = async (text, button) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      flashLabel(button, "Copied");
+    } catch (error) {
+      flashLabel(button, "Copy failed");
+    }
+  };
+
   /* =========================
      PUBLICATION DETAIL TOGGLES
   ========================= */
@@ -46,6 +81,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (!details || details.classList.contains("pub-details")) return;
 
+        const actions = document.createElement("div");
         const toggle = document.createElement("button");
         const detailsId = `pub-details-${index}-${Math.abs(details.textContent.length)}`;
 
@@ -54,18 +90,10 @@ document.addEventListener("DOMContentLoaded", () => {
         details.style.display = "none";
 
         const label = document.createElement("span");
-        const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-        const iconPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        const icon = makeIcon("pub-toggle__icon", "M6 9l6 6 6-6");
 
         label.className = "pub-toggle__label";
         label.textContent = "Show details";
-
-        icon.setAttribute("class", "pub-toggle__icon");
-        icon.setAttribute("viewBox", "0 0 24 24");
-        icon.setAttribute("aria-hidden", "true");
-        icon.setAttribute("focusable", "false");
-        iconPath.setAttribute("d", "M6 9l6 6 6-6");
-        icon.appendChild(iconPath);
 
         toggle.type = "button";
         toggle.className = "pub-toggle";
@@ -82,9 +110,77 @@ document.addEventListener("DOMContentLoaded", () => {
           toggle.setAttribute("aria-expanded", String(!isOpen));
         });
 
-        element.insertBefore(toggle, details);
+        actions.className = "pub-actions";
+        actions.appendChild(toggle);
+
+        const cite = element.querySelector(".pub-cite");
+
+        if (cite) {
+          actions.appendChild(buildCiteButton(cite, `pub-cite-${index}-${detailsId}`));
+        }
+
+        element.insertBefore(actions, cite || details);
       });
     });
+  };
+
+  /* =========================
+     CITE PANEL
+     The reference and BibTeX are in the page (_includes/publications/
+     cite.html); this adds the button that shows them and the copy and
+     download buttons.
+  ========================= */
+
+  const buildCiteButton = (cite, citeId) => {
+    const button = document.createElement("button");
+    const reference = cite.querySelector(".pub-cite__text");
+    const template = cite.querySelector(".pub-cite__bibtex");
+    const bibtex = (template?.content?.textContent || template?.textContent || "").trim();
+    const fileName = `${(bibtex.match(/^@\w+\{([^,]+),/) || [])[1] || "citation"}.bib`;
+    const tools = document.createElement("div");
+
+    cite.id = citeId;
+    button.type = "button";
+    button.className = "pub-toggle pub-toggle--cite";
+    button.setAttribute("aria-controls", citeId);
+    button.setAttribute("aria-expanded", "false");
+    button.appendChild(document.createTextNode("Cite"));
+    button.appendChild(makeIcon("pub-toggle__icon", "M6 9l6 6 6-6"));
+
+    button.addEventListener("click", () => {
+      const isOpen = !cite.hidden;
+
+      cite.hidden = isOpen;
+      button.setAttribute("aria-expanded", String(!isOpen));
+    });
+
+    tools.className = "pub-cite__tools";
+
+    [
+      ["Copy reference", (btn) => copyText(reference.textContent.replace(/\s+/g, " ").trim(), btn)],
+      ["Copy BibTeX", (btn) => copyText(bibtex, btn)],
+      ["Download .bib", () => {
+        const link = document.createElement("a");
+        const url = URL.createObjectURL(new Blob([`${bibtex}\n`], { type: "application/x-bibtex" }));
+
+        link.href = url;
+        link.download = fileName;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }]
+    ].forEach(([text, action]) => {
+      const tool = document.createElement("button");
+
+      tool.type = "button";
+      tool.textContent = text;
+      tool.addEventListener("click", () => action(tool));
+      tools.appendChild(tool);
+    });
+
+    cite.appendChild(tools);
+    return button;
   };
 
   /* =========================

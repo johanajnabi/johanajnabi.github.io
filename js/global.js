@@ -585,3 +585,14 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
   }
 });
+
+/* =========================
+   "NEW" LABELS
+   Publications show "New" for 60 days after their "added:" date
+   (_includes/publications/new-badge.html). The build leaves the label
+   out once that date has passed; this also hides it between pushes.
+========================= */
+
+document.querySelectorAll(".pub-new[data-until]").forEach((badge) => {
+  if (new Date().toISOString().slice(0, 10) > badge.dataset.until) badge.remove();
+});

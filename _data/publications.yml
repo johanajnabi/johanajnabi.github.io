@@ -36,8 +36,11 @@
 #   selected      include it to show a card on the Academic page:
 #                 order, eyebrow, title (short), blurb, source_name and,
 #                 optionally, source_label
-#   added         "YYYY-MM-DD" the day you add it: updates the "date
-#                 modified" of Publications and Academic for search engines
+#   added         "YYYY-MM-DD" the day you add it: shows a "New" label for
+#                 60 days and updates the "date modified" of Publications,
+#                 Academic and its project page for search engines
+#   volume, issue, pages   optional; used in the "Cite" reference and BibTeX
+#   school        thesis only: the degree-granting institution (for "Cite")
 # ======================================================================
 
 - id: "dam-2026-cell-commun-signal"
@@ -354,6 +357,7 @@
     - "Ajnabi, J."
   year: 2019
   venue: "MSc Thesis, ICAR – Indian Agricultural Research Institute, 2019"
+  school: "ICAR – Indian Agricultural Research Institute"
   url: "https://krishikosh.egranth.ac.in/handle/1/5810146216"
   publisher_id: "https://johanajnabi.com/#iari"
   topic: "PM19 promoter regulation in wheat"
